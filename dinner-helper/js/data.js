@@ -1,0 +1,311 @@
+/* Dinner Helper — recipe content.
+ * Prototype data: 9 original recipes in English, Bahasa Indonesia and Filipino.
+ * Translations are a first draft and must be reviewed by native speakers (PRD §7).
+ * "Photos" are emoji placeholders until real ingredient photography exists (PRD §6.6).
+ */
+
+// Ingredient forms (how the ingredient is cut or prepared).
+const FORMS = {
+  beaten:   { en: 'Beaten', id: 'Dikocok', tl: 'Binati' },
+  wedges:   { en: 'Cut in wedges', id: 'Potong juring', tl: 'Hiniwa nang pa-wedge' },
+  chopped:  { en: 'Chopped', id: 'Diiris kecil', tl: 'Tinadtad' },
+  minced:   { en: 'Minced', id: 'Dicincang halus', tl: 'Tinadtad nang pino' },
+  sliced:   { en: 'Sliced', id: 'Diiris tipis', tl: 'Hiniwa nang manipis' },
+  crushed:  { en: 'Crushed', id: 'Dimemarkan', tl: 'Pinitpit' },
+  strips:   { en: 'Thin strips', id: 'Potong tipis memanjang', tl: 'Manipis at pahaba' },
+  cubes:    { en: 'Cubes, 2 cm', id: 'Potong dadu 2 cm', tl: 'Kuwadrado, 2 cm' },
+  smallcubes: { en: 'Small cubes', id: 'Potong dadu kecil', tl: 'Maliliit na kuwadrado' },
+  whole:    { en: 'Whole, cleaned', id: 'Utuh, sudah dibersihkan', tl: 'Buo, nilinis na' },
+  florets:  { en: 'Small florets', id: 'Potong kuntum kecil', tl: 'Maliliit na piraso' },
+  pieces:   { en: 'Cut in pieces', id: 'Potong-potong', tl: 'Hiniwa-hiwa' },
+  dayold:   { en: 'Cooked, 1 day old, cold', id: 'Nasi kemarin, dingin', tl: 'Bahaw, malamig' },
+  leaves:   { en: 'Leaves only', id: 'Daunnya saja', tl: 'Dahon lang' },
+  thinslices: { en: 'Thin slices', id: 'Iris tipis', tl: 'Manipis na hiwa' },
+  bitesize: { en: 'Bite-size pieces', id: 'Potong sesuai suapan', tl: 'Kasinlaki ng isang subo' }
+};
+
+/* Ingredient catalogue.
+ * e: placeholder "photo" (emoji)  n: name  m: local market name where it differs
+ * s: market section  pcg: grams per piece/clove (for metric display)
+ * flags: allergen / dietary flags  noList: leave off the shopping list
+ */
+const ING = {
+  egg:        { e: '🥚', n: { en: 'Egg', id: 'Telur', tl: 'Itlog' }, s: 'dairy', pcg: 55, flags: ['egg'] },
+  tomato:     { e: '🍅', n: { en: 'Tomato', id: 'Tomat', tl: 'Kamatis' }, s: 'veg', pcg: 120 },
+  springonion:{ e: '🌱', n: { en: 'Spring onion', id: 'Daun bawang', tl: 'Dahon ng sibuyas' }, m: { en: 'Scallion', tl: 'Sibuyas dahon' }, s: 'veg' },
+  garlic:     { e: '🧄', n: { en: 'Garlic', id: 'Bawang putih', tl: 'Bawang' }, s: 'veg', pcg: 5 },
+  ginger:     { e: '🫚', n: { en: 'Ginger', id: 'Jahe', tl: 'Luya' }, s: 'veg' },
+  onion:      { e: '🧅', n: { en: 'Onion', id: 'Bawang bombay', tl: 'Sibuyas' }, s: 'veg', pcg: 150 },
+  shallot:    { e: '🧅', n: { en: 'Shallot', id: 'Bawang merah', tl: 'Sibuyas Tagalog' }, m: { en: 'Small red onion' }, s: 'veg', pcg: 10 },
+  chickenpieces: { e: '🍗', n: { en: 'Chicken pieces', id: 'Ayam potong', tl: 'Manok (hiniwa)' }, m: { en: 'Thigh and drumstick, with bone', id: 'Paha ayam dengan tulang', tl: 'Hita at pakpak, may buto' }, s: 'meat' },
+  chickenthigh:  { e: '🍗', n: { en: 'Chicken thigh fillet', id: 'Fillet paha ayam', tl: 'Hita ng manok (walang buto)' }, s: 'meat' },
+  fish:       { e: '🐟', n: { en: 'Whole white fish', id: 'Ikan utuh', tl: 'Buong isda' }, m: { en: 'Grouper, sea bass or tilapia', id: 'Ikan kakap atau nila', tl: 'Lapu-lapu o tilapia' }, s: 'seafood', flags: ['seafood'] },
+  tofu:       { e: '⬜', n: { en: 'Soft tofu', id: 'Tahu sutra', tl: 'Malambot na tokwa' }, m: { en: 'Silken or soft tofu', tl: 'Tofu (malambot)' }, s: 'dairy' },
+  mincedpork: { e: '🥩', n: { en: 'Minced pork', id: 'Daging babi cincang', tl: 'Giniling na baboy' }, s: 'meat', flags: ['pork'] },
+  beef:       { e: '🥩', n: { en: 'Beef for stir-fry', id: 'Daging sapi untuk tumis', tl: 'Karne ng baka (pang-gisa)' }, m: { en: 'Flank steak' }, s: 'meat', flags: ['beef'] },
+  broccoli:   { e: '🥦', n: { en: 'Broccoli', id: 'Brokoli', tl: 'Brokoli' }, s: 'veg' },
+  carrot:     { e: '🥕', n: { en: 'Carrot', id: 'Wortel', tl: 'Karot' }, s: 'veg', pcg: 100 },
+  potato:     { e: '🥔', n: { en: 'Potato', id: 'Kentang', tl: 'Patatas' }, s: 'veg', pcg: 150 },
+  cabbage:    { e: '🥬', n: { en: 'Cabbage', id: 'Kol', tl: 'Repolyo' }, m: { id: 'Kubis' }, s: 'veg' },
+  papaya:     { e: '🍈', n: { en: 'Green papaya', id: 'Pepaya muda', tl: 'Hilaw na papaya' }, s: 'veg' },
+  malunggay:  { e: '🌿', n: { en: 'Moringa leaves', id: 'Daun kelor', tl: 'Dahon ng malunggay' }, s: 'veg' },
+  celery:     { e: '🌿', n: { en: 'Chinese celery', id: 'Daun seledri', tl: 'Kintsay' }, s: 'veg' },
+  soysauce:   { e: '🫙', n: { en: 'Light soy sauce', id: 'Kecap asin', tl: 'Toyo' }, s: 'dry', flags: ['gluten'] },
+  sweetsoy:   { e: '🫙', n: { en: 'Sweet soy sauce', id: 'Kecap manis', tl: 'Matamis na toyo' }, m: { en: 'Kecap manis' }, s: 'dry', flags: ['gluten'] },
+  oystersauce:{ e: '🦪', n: { en: 'Oyster sauce', id: 'Saus tiram', tl: 'Oyster sauce' }, s: 'dry', flags: ['shellfish', 'seafood', 'gluten'] },
+  fishsauce:  { e: '🫙', n: { en: 'Fish sauce', id: 'Kecap ikan', tl: 'Patis' }, s: 'dry', flags: ['seafood'] },
+  beanpaste:  { e: '🌶️', n: { en: 'Chili bean paste', id: 'Saus cabai kacang', tl: 'Chili bean paste' }, m: { en: 'Doubanjiang', id: 'Doubanjiang' }, s: 'dry', flags: ['gluten', 'spicy'] },
+  vinegar:    { e: '🍶', n: { en: 'Vinegar', id: 'Cuka', tl: 'Suka' }, m: { en: 'Cane or white vinegar', tl: 'Sukang Iloko o sukang puti' }, s: 'dry' },
+  bayleaf:    { e: '🍃', n: { en: 'Dried bay leaves', id: 'Daun laurel kering', tl: 'Dahon ng laurel' }, s: 'dry', pcg: 0.2 },
+  peppercorn: { e: '⚫', n: { en: 'Black peppercorns', id: 'Merica hitam butiran', tl: 'Pamintang buo' }, s: 'dry' },
+  pepper:     { e: '⚫', n: { en: 'Ground white pepper', id: 'Merica bubuk', tl: 'Durog na paminta' }, s: 'dry' },
+  salt:       { e: '🧂', n: { en: 'Salt', id: 'Garam', tl: 'Asin' }, s: 'dry' },
+  sugar:      { e: '🍬', n: { en: 'Sugar', id: 'Gula pasir', tl: 'Asukal' }, s: 'dry' },
+  oil:        { e: '🛢️', n: { en: 'Cooking oil', id: 'Minyak goreng', tl: 'Mantika' }, s: 'dry' },
+  sesameoil:  { e: '🫙', n: { en: 'Sesame oil', id: 'Minyak wijen', tl: 'Sesame oil' }, s: 'dry' },
+  cornstarch: { e: '🌽', n: { en: 'Cornstarch', id: 'Tepung maizena', tl: 'Gawgaw' }, s: 'dry' },
+  rice:       { e: '🍚', n: { en: 'Cooked rice', id: 'Nasi putih', tl: 'Kanin' }, s: 'dry' },
+  water:      { e: '💧', n: { en: 'Water', id: 'Air', tl: 'Tubig' }, s: 'dry', noList: true }
+};
+
+/* Recipes.
+ * base: servings the quantities are written for.
+ * ing: { k: catalogue key, q: quantity, u: g | ml | tbsp | tsp | pc | clove, f: form key, opt: optional, sub: substitute }
+ * steps: { t: text, timer: seconds }  — one action per step, max 8 steps.
+ */
+const RECIPES = [
+  {
+    id: 'tomato-egg',
+    name: { en: 'Tomato and egg stir-fry', id: 'Tumis telur tomat', tl: 'Ginisang kamatis at itlog' },
+    cuisine: 'chinese', main: 'egg', time: 15, level: 'easy', base: 4,
+    tags: ['quick', 'lunchbox'], equipment: ['wok'], hero: ['🍅', '🥚'], color: '#FDE2D0',
+    ing: [
+      { k: 'egg', q: 4, u: 'pc', f: 'beaten' },
+      { k: 'tomato', q: 3, u: 'pc', f: 'wedges' },
+      { k: 'garlic', q: 2, u: 'clove', f: 'minced' },
+      { k: 'springonion', q: 20, u: 'g', f: 'chopped', opt: true },
+      { k: 'oil', q: 2, u: 'tbsp' },
+      { k: 'water', q: 60, u: 'ml' },
+      { k: 'sugar', q: 1, u: 'tsp' },
+      { k: 'salt', q: 0.5, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Beat the eggs with half of the salt.', id: 'Kocok telur dengan setengah garam.', tl: 'Batihin ang itlog kasama ang kalahati ng asin.' } },
+      { t: { en: 'Heat half of the oil in the wok on high heat.', id: 'Panaskan setengah minyak di wajan dengan api besar.', tl: 'Painitin ang kalahati ng mantika sa kawali sa malakas na apoy.' } },
+      { t: { en: 'Pour in the eggs. Stir slowly for 1 minute. Take them out.', id: 'Masukkan telur. Aduk pelan 1 menit. Angkat.', tl: 'Ibuhos ang itlog. Haluin nang dahan-dahan nang 1 minuto. Hanguin.' }, timer: 60 },
+      { t: { en: 'Add the rest of the oil. Fry the garlic for 30 seconds.', id: 'Tambahkan sisa minyak. Tumis bawang putih 30 detik.', tl: 'Idagdag ang natitirang mantika. Igisa ang bawang nang 30 segundo.' }, timer: 30 },
+      { t: { en: 'Add the tomato and water. Cook for 3 minutes until soft.', id: 'Masukkan tomat dan air. Masak 3 menit sampai lembut.', tl: 'Ilagay ang kamatis at tubig. Lutuin nang 3 minuto hanggang lumambot.' }, timer: 180 },
+      { t: { en: 'Add the sugar and the rest of the salt.', id: 'Tambahkan gula dan sisa garam.', tl: 'Idagdag ang asukal at natitirang asin.' } },
+      { t: { en: 'Put the eggs back in. Stir gently for 30 seconds.', id: 'Masukkan lagi telur. Aduk pelan 30 detik.', tl: 'Ibalik ang itlog. Haluin nang marahan nang 30 segundo.' }, timer: 30 },
+      { t: { en: 'Sprinkle the spring onion. Serve with rice.', id: 'Taburi daun bawang. Sajikan dengan nasi.', tl: 'Budburan ng dahon ng sibuyas. Ihain kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'chicken-adobo',
+    name: { en: 'Chicken adobo', id: 'Ayam adobo', tl: 'Adobong manok' },
+    cuisine: 'filipino', main: 'chicken', time: 50, level: 'easy', base: 4,
+    tags: ['onepot'], equipment: ['pot'], hero: ['🍗', '🧄'], color: '#E9D8C4',
+    ing: [
+      { k: 'chickenpieces', q: 1000, u: 'g', f: 'pieces' },
+      { k: 'garlic', q: 8, u: 'clove', f: 'crushed' },
+      { k: 'soysauce', q: 80, u: 'ml' },
+      { k: 'vinegar', q: 80, u: 'ml' },
+      { k: 'water', q: 250, u: 'ml' },
+      { k: 'bayleaf', q: 3, u: 'pc' },
+      { k: 'peppercorn', q: 1, u: 'tsp' },
+      { k: 'sugar', q: 1, u: 'tbsp', opt: true }
+    ],
+    steps: [
+      { t: { en: 'Put the chicken, soy sauce and garlic in a pot. Leave for 15 minutes.', id: 'Masukkan ayam, kecap asin, dan bawang putih ke panci. Diamkan 15 menit.', tl: 'Ilagay ang manok, toyo at bawang sa kaldero. Hayaan nang 15 minuto.' }, timer: 900 },
+      { t: { en: 'Add the water, bay leaves and peppercorns.', id: 'Tambahkan air, daun laurel, dan merica butiran.', tl: 'Idagdag ang tubig, dahon ng laurel at pamintang buo.' } },
+      { t: { en: 'Boil, then lower the heat. Cover and cook for 20 minutes.', id: 'Didihkan, lalu kecilkan api. Tutup dan masak 20 menit.', tl: 'Pakuluan, saka hinaan ang apoy. Takpan at lutuin nang 20 minuto.' }, timer: 1200 },
+      { t: { en: 'Add the vinegar. Do not stir. Cook for 5 minutes.', id: 'Tambahkan cuka. Jangan diaduk. Masak 5 menit.', tl: 'Idagdag ang suka. Huwag haluin. Lutuin nang 5 minuto.' }, timer: 300 },
+      { t: { en: 'Stir. Cook without the lid for 10 minutes until the sauce is thick.', id: 'Aduk. Masak tanpa tutup 10 menit sampai kuah kental.', tl: 'Haluin. Lutuin nang walang takip nang 10 minuto hanggang lumapot ang sarsa.' }, timer: 600 },
+      { t: { en: 'Taste. Add the sugar if it is too sour.', id: 'Cicipi. Tambahkan gula jika terlalu asam.', tl: 'Tikman. Idagdag ang asukal kung masyadong maasim.' } },
+      { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'sayur-sop',
+    name: { en: 'Chicken vegetable soup', id: 'Sayur sop ayam', tl: 'Sopas na manok at gulay' },
+    cuisine: 'indonesian', main: 'chicken', time: 35, level: 'easy', base: 4,
+    tags: ['soup', 'onepot'], equipment: ['pot'], hero: ['🥕', '🍲'], color: '#FCEFC7',
+    ing: [
+      { k: 'chickenthigh', q: 300, u: 'g', f: 'bitesize' },
+      { k: 'carrot', q: 2, u: 'pc', f: 'sliced' },
+      { k: 'potato', q: 2, u: 'pc', f: 'cubes' },
+      { k: 'cabbage', q: 200, u: 'g', f: 'pieces' },
+      { k: 'garlic', q: 3, u: 'clove', f: 'minced' },
+      { k: 'shallot', q: 4, u: 'pc', f: 'sliced' },
+      { k: 'celery', q: 10, u: 'g', f: 'chopped', opt: true },
+      { k: 'springonion', q: 20, u: 'g', f: 'chopped' },
+      { k: 'water', q: 1500, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' },
+      { k: 'salt', q: 1.5, u: 'tsp' },
+      { k: 'pepper', q: 0.5, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Fry the garlic and shallot in the oil for 1 minute.', id: 'Tumis bawang putih dan bawang merah dengan minyak selama 1 menit.', tl: 'Igisa ang bawang at sibuyas Tagalog sa mantika nang 1 minuto.' }, timer: 60 },
+      { t: { en: 'Add the water and chicken. Boil for 10 minutes.', id: 'Masukkan air dan ayam. Rebus 10 menit.', tl: 'Idagdag ang tubig at manok. Pakuluan nang 10 minuto.' }, timer: 600 },
+      { t: { en: 'Take off the foam from the top with a spoon.', id: 'Buang busa di atas kuah dengan sendok.', tl: 'Alisin ang bula sa ibabaw gamit ang kutsara.' } },
+      { t: { en: 'Add the carrot and potato. Cook for 8 minutes.', id: 'Masukkan wortel dan kentang. Masak 8 menit.', tl: 'Idagdag ang karot at patatas. Lutuin nang 8 minuto.' }, timer: 480 },
+      { t: { en: 'Add the cabbage. Cook for 3 minutes.', id: 'Masukkan kol. Masak 3 menit.', tl: 'Idagdag ang repolyo. Lutuin nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the salt and pepper. Taste.', id: 'Tambahkan garam dan merica. Cicipi.', tl: 'Idagdag ang asin at paminta. Tikman.' } },
+      { t: { en: 'Add the celery and spring onion. Turn off the heat.', id: 'Masukkan seledri dan daun bawang. Matikan api.', tl: 'Ilagay ang kintsay at dahon ng sibuyas. Patayin ang apoy.' } },
+      { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'steamed-fish',
+    name: { en: 'Steamed fish with ginger', id: 'Ikan kukus jahe', tl: 'Steamed na isda na may luya' },
+    cuisine: 'chinese', main: 'fish', time: 25, level: 'easy', base: 4,
+    tags: ['quick'], equipment: ['wok', 'steamer'], hero: ['🐟', '🫚'], color: '#D6EAF2',
+    ing: [
+      { k: 'fish', q: 600, u: 'g', f: 'whole' },
+      { k: 'ginger', q: 30, u: 'g', f: 'strips' },
+      { k: 'springonion', q: 30, u: 'g', f: 'strips' },
+      { k: 'soysauce', q: 3, u: 'tbsp' },
+      { k: 'sugar', q: 1, u: 'tsp' },
+      { k: 'water', q: 2, u: 'tbsp' },
+      { k: 'oil', q: 3, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Put half of the ginger on a plate. Put the fish on top.', id: 'Taruh setengah jahe di piring. Letakkan ikan di atasnya.', tl: 'Ilagay ang kalahati ng luya sa plato. Ipatong ang isda.' } },
+      { t: { en: 'Boil water in the wok under a steaming rack.', id: 'Didihkan air di wajan dengan rak kukusan.', tl: 'Pakuluan ang tubig sa kawali na may patungan ng pang-steam.' } },
+      { t: { en: 'Steam the fish with the lid on for 10 minutes.', id: 'Kukus ikan dengan tutup selama 10 menit.', tl: 'I-steam ang isda nang nakatakip nang 10 minuto.' }, timer: 600 },
+      { t: { en: 'Pour away the water on the plate.', id: 'Buang air yang ada di piring.', tl: 'Itapon ang tubig sa plato.' } },
+      { t: { en: 'Put the rest of the ginger and the spring onion on the fish.', id: 'Taruh sisa jahe dan daun bawang di atas ikan.', tl: 'Ilagay ang natitirang luya at dahon ng sibuyas sa isda.' } },
+      { t: { en: 'Heat the oil until very hot. Pour it on the fish carefully.', id: 'Panaskan minyak sampai sangat panas. Siram ke ikan dengan hati-hati.', tl: 'Painitin ang mantika hanggang napakainit. Ibuhos nang maingat sa isda.' } },
+      { t: { en: 'Mix the soy sauce, sugar and water. Pour it over the fish.', id: 'Campur kecap asin, gula, dan air. Siram ke ikan.', tl: 'Paghaluin ang toyo, asukal at tubig. Ibuhos sa isda.' } },
+      { t: { en: 'Serve right away with rice.', id: 'Sajikan segera dengan nasi.', tl: 'Ihain agad kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'mapo-tofu',
+    name: { en: 'Spicy tofu with minced pork', id: 'Tahu pedas daging cincang', tl: 'Maanghang na tokwa na may giniling' },
+    cuisine: 'chinese', main: 'tofu', time: 20, level: 'medium', base: 4,
+    tags: ['quick'], equipment: ['wok'], hero: ['⬜', '🌶️'], color: '#F6D2C8', flags: ['spicy'],
+    ing: [
+      { k: 'tofu', q: 400, u: 'g', f: 'cubes' },
+      { k: 'mincedpork', q: 150, u: 'g', sub: { en: 'Minced chicken', id: 'Daging ayam cincang', tl: 'Giniling na manok' } },
+      { k: 'garlic', q: 3, u: 'clove', f: 'minced' },
+      { k: 'ginger', q: 10, u: 'g', f: 'minced' },
+      { k: 'beanpaste', q: 1.5, u: 'tbsp' },
+      { k: 'soysauce', q: 1, u: 'tbsp' },
+      { k: 'cornstarch', q: 1, u: 'tbsp' },
+      { k: 'water', q: 200, u: 'ml' },
+      { k: 'springonion', q: 20, u: 'g', f: 'chopped' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Mix the cornstarch with 3 tablespoons of the water. Set aside.', id: 'Campur maizena dengan 3 sdm air. Sisihkan.', tl: 'Paghaluin ang gawgaw at 3 kutsarang tubig. Itabi.' } },
+      { t: { en: 'Heat the oil. Fry the minced pork for 3 minutes.', id: 'Panaskan minyak. Tumis daging cincang 3 menit.', tl: 'Painitin ang mantika. Igisa ang giniling nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the garlic, ginger and chili bean paste. Fry for 1 minute.', id: 'Masukkan bawang putih, jahe, dan saus cabai. Tumis 1 menit.', tl: 'Idagdag ang bawang, luya at chili bean paste. Igisa nang 1 minuto.' }, timer: 60 },
+      { t: { en: 'Add the rest of the water and the soy sauce. Boil.', id: 'Tambahkan sisa air dan kecap asin. Didihkan.', tl: 'Idagdag ang natitirang tubig at toyo. Pakuluan.' } },
+      { t: { en: 'Add the tofu gently. Cook for 4 minutes. Do not stir hard.', id: 'Masukkan tahu pelan-pelan. Masak 4 menit. Jangan diaduk kuat.', tl: 'Ilagay nang dahan-dahan ang tokwa. Lutuin nang 4 minuto. Huwag haluin nang malakas.' }, timer: 240 },
+      { t: { en: 'Pour in the cornstarch water. Stir gently until thick.', id: 'Tuang air maizena. Aduk pelan sampai kental.', tl: 'Ibuhos ang tubig na may gawgaw. Haluin nang marahan hanggang lumapot.' } },
+      { t: { en: 'Sprinkle the spring onion. Serve with rice.', id: 'Taburi daun bawang. Sajikan dengan nasi.', tl: 'Budburan ng dahon ng sibuyas. Ihain kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'tinola',
+    name: { en: 'Chicken ginger soup', id: 'Sup ayam jahe (tinola)', tl: 'Tinolang manok' },
+    cuisine: 'filipino', main: 'chicken', time: 45, level: 'easy', base: 4,
+    tags: ['soup', 'onepot'], equipment: ['pot'], hero: ['🍗', '🌿'], color: '#E3F0D3',
+    ing: [
+      { k: 'chickenpieces', q: 800, u: 'g', f: 'pieces' },
+      { k: 'ginger', q: 40, u: 'g', f: 'strips' },
+      { k: 'onion', q: 1, u: 'pc', f: 'sliced' },
+      { k: 'garlic', q: 4, u: 'clove', f: 'crushed' },
+      { k: 'papaya', q: 400, u: 'g', f: 'wedges', sub: { en: 'Chayote', id: 'Labu siam', tl: 'Sayote' } },
+      { k: 'malunggay', q: 30, u: 'g', f: 'leaves', opt: true, sub: { en: 'Spinach', id: 'Bayam', tl: 'Spinach o dahon ng sili' } },
+      { k: 'fishsauce', q: 2, u: 'tbsp', sub: { en: 'Salt, 1 teaspoon', id: 'Garam, 1 sdt', tl: 'Asin, 1 kutsarita' } },
+      { k: 'water', q: 1500, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' },
+      { k: 'pepper', q: 0.5, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Heat the oil. Fry the garlic, onion and ginger for 2 minutes.', id: 'Panaskan minyak. Tumis bawang putih, bawang bombay, dan jahe 2 menit.', tl: 'Painitin ang mantika. Igisa ang bawang, sibuyas at luya nang 2 minuto.' }, timer: 120 },
+      { t: { en: 'Add the chicken. Cook for 5 minutes until white outside.', id: 'Masukkan ayam. Masak 5 menit sampai bagian luar putih.', tl: 'Idagdag ang manok. Lutuin nang 5 minuto hanggang pumuti ang labas.' }, timer: 300 },
+      { t: { en: 'Add the fish sauce. Stir for 1 minute.', id: 'Tambahkan kecap ikan. Aduk 1 menit.', tl: 'Idagdag ang patis. Haluin nang 1 minuto.' }, timer: 60 },
+      { t: { en: 'Add the water. Boil, then cover and cook on low heat for 20 minutes.', id: 'Tuang air. Didihkan, lalu tutup dan masak api kecil 20 menit.', tl: 'Ibuhos ang tubig. Pakuluan, saka takpan at lutuin sa mahinang apoy nang 20 minuto.' }, timer: 1200 },
+      { t: { en: 'Add the papaya. Cook for 7 minutes until soft.', id: 'Masukkan pepaya muda. Masak 7 menit sampai lembut.', tl: 'Idagdag ang papaya. Lutuin nang 7 minuto hanggang lumambot.' }, timer: 420 },
+      { t: { en: 'Add the pepper. Taste.', id: 'Tambahkan merica. Cicipi.', tl: 'Idagdag ang paminta. Tikman.' } },
+      { t: { en: 'Add the moringa leaves. Turn off the heat after 1 minute.', id: 'Masukkan daun kelor. Matikan api setelah 1 menit.', tl: 'Ilagay ang dahon ng malunggay. Patayin ang apoy pagkalipas ng 1 minuto.' }, timer: 60 },
+      { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'nasi-goreng',
+    name: { en: 'Chicken fried rice', id: 'Nasi goreng ayam', tl: 'Sinangag na may manok' },
+    cuisine: 'indonesian', main: 'chicken', time: 20, level: 'easy', base: 4,
+    tags: ['quick', 'lunchbox', 'onepot'], equipment: ['wok'], hero: ['🍚', '🍳'], color: '#F7DDB0',
+    ing: [
+      { k: 'rice', q: 800, u: 'g', f: 'dayold' },
+      { k: 'egg', q: 2, u: 'pc', f: 'beaten' },
+      { k: 'chickenthigh', q: 150, u: 'g', f: 'smallcubes' },
+      { k: 'shallot', q: 4, u: 'pc', f: 'sliced' },
+      { k: 'garlic', q: 3, u: 'clove', f: 'minced' },
+      { k: 'sweetsoy', q: 2, u: 'tbsp' },
+      { k: 'soysauce', q: 1, u: 'tsp' },
+      { k: 'salt', q: 0.5, u: 'tsp' },
+      { k: 'oil', q: 2, u: 'tbsp' },
+      { k: 'springonion', q: 20, u: 'g', f: 'chopped' }
+    ],
+    steps: [
+      { t: { en: 'Heat the oil. Fry the shallot and garlic for 1 minute.', id: 'Panaskan minyak. Tumis bawang merah dan bawang putih 1 menit.', tl: 'Painitin ang mantika. Igisa ang sibuyas Tagalog at bawang nang 1 minuto.' }, timer: 60 },
+      { t: { en: 'Add the chicken. Fry for 4 minutes until cooked.', id: 'Masukkan ayam. Tumis 4 menit sampai matang.', tl: 'Idagdag ang manok. Igisa nang 4 minuto hanggang maluto.' }, timer: 240 },
+      { t: { en: 'Push everything to the side. Scramble the eggs in the empty space.', id: 'Geser semua ke pinggir. Orak-arik telur di tempat kosong.', tl: 'Itulak lahat sa gilid. Lutuin ang binating itlog sa bakanteng puwesto.' } },
+      { t: { en: 'Add the rice. Break up any lumps.', id: 'Masukkan nasi. Hancurkan nasi yang menggumpal.', tl: 'Idagdag ang kanin. Durugin ang mga buo-buong kanin.' } },
+      { t: { en: 'Add the sweet soy sauce, soy sauce and salt.', id: 'Tambahkan kecap manis, kecap asin, dan garam.', tl: 'Idagdag ang matamis na toyo, toyo at asin.' } },
+      { t: { en: 'Stir-fry on high heat for 3 minutes.', id: 'Aduk di api besar selama 3 menit.', tl: 'Haluin sa malakas na apoy nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the spring onion. Mix well.', id: 'Masukkan daun bawang. Aduk rata.', tl: 'Idagdag ang dahon ng sibuyas. Haluing mabuti.' } },
+      { t: { en: 'For a lunchbox, let it cool for 10 minutes before closing the box.', id: 'Untuk bekal, dinginkan 10 menit sebelum kotak ditutup.', tl: 'Para sa baon, palamigin nang 10 minuto bago isara ang lalagyan.' }, timer: 600 }
+    ]
+  },
+  {
+    id: 'beef-broccoli',
+    name: { en: 'Beef and broccoli', id: 'Tumis sapi brokoli', tl: 'Baka at brokoli' },
+    cuisine: 'chinese', main: 'beef', time: 25, level: 'medium', base: 4,
+    tags: ['quick'], equipment: ['wok', 'pot'], hero: ['🥩', '🥦'], color: '#DCE8D5',
+    ing: [
+      { k: 'beef', q: 400, u: 'g', f: 'thinslices' },
+      { k: 'broccoli', q: 400, u: 'g', f: 'florets' },
+      { k: 'garlic', q: 3, u: 'clove', f: 'minced' },
+      { k: 'oystersauce', q: 2, u: 'tbsp', sub: { en: 'Vegetarian mushroom stir-fry sauce', id: 'Saus jamur vegetarian', tl: 'Vegetarian mushroom sauce' } },
+      { k: 'soysauce', q: 1, u: 'tbsp' },
+      { k: 'cornstarch', q: 1, u: 'tbsp' },
+      { k: 'water', q: 100, u: 'ml' },
+      { k: 'oil', q: 2, u: 'tbsp' },
+      { k: 'sesameoil', q: 1, u: 'tsp', opt: true }
+    ],
+    steps: [
+      { t: { en: 'Mix the beef with the cornstarch and soy sauce. Leave for 10 minutes.', id: 'Campur daging dengan maizena dan kecap asin. Diamkan 10 menit.', tl: 'Haluin ang baka sa gawgaw at toyo. Hayaan nang 10 minuto.' }, timer: 600 },
+      { t: { en: 'Boil the broccoli in a pot of water for 2 minutes. Drain.', id: 'Rebus brokoli dalam panci berisi air 2 menit. Tiriskan.', tl: 'Pakuluan ang brokoli sa isang kaldero ng tubig nang 2 minuto. Salain.' }, timer: 120 },
+      { t: { en: 'Heat the oil on high heat. Fry the beef for 2 minutes. Take it out.', id: 'Panaskan minyak di api besar. Tumis daging 2 menit. Angkat.', tl: 'Painitin ang mantika sa malakas na apoy. Igisa ang baka nang 2 minuto. Hanguin.' }, timer: 120 },
+      { t: { en: 'Fry the garlic for 30 seconds.', id: 'Tumis bawang putih 30 detik.', tl: 'Igisa ang bawang nang 30 segundo.' }, timer: 30 },
+      { t: { en: 'Add the broccoli, oyster sauce and water. Stir for 1 minute.', id: 'Masukkan brokoli, saus tiram, dan air. Aduk 1 menit.', tl: 'Idagdag ang brokoli, oyster sauce at tubig. Haluin nang 1 minuto.' }, timer: 60 },
+      { t: { en: 'Put the beef back in. Stir for 1 minute.', id: 'Masukkan lagi daging. Aduk 1 menit.', tl: 'Ibalik ang baka. Haluin nang 1 minuto.' }, timer: 60 },
+      { t: { en: 'Add the sesame oil. Serve with rice.', id: 'Tambahkan minyak wijen. Sajikan dengan nasi.', tl: 'Idagdag ang sesame oil. Ihain kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'garlic-cabbage',
+    name: { en: 'Garlic cabbage stir-fry', id: 'Tumis kol bawang putih', tl: 'Ginisang repolyo' },
+    cuisine: 'chinese', main: 'vegetables', time: 10, level: 'easy', base: 4,
+    tags: ['quick', 'lunchbox'], equipment: ['wok'], hero: ['🥬', '🧄'], color: '#E4F1D8',
+    ing: [
+      { k: 'cabbage', q: 500, u: 'g', f: 'pieces' },
+      { k: 'garlic', q: 4, u: 'clove', f: 'minced' },
+      { k: 'oil', q: 1, u: 'tbsp' },
+      { k: 'water', q: 2, u: 'tbsp' },
+      { k: 'salt', q: 0.5, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Heat the oil. Fry the garlic for 30 seconds.', id: 'Panaskan minyak. Tumis bawang putih 30 detik.', tl: 'Painitin ang mantika. Igisa ang bawang nang 30 segundo.' }, timer: 30 },
+      { t: { en: 'Add the cabbage. Stir on high heat for 2 minutes.', id: 'Masukkan kol. Aduk di api besar 2 menit.', tl: 'Idagdag ang repolyo. Haluin sa malakas na apoy nang 2 minuto.' }, timer: 120 },
+      { t: { en: 'Add the water and salt. Cook for 2 minutes.', id: 'Tambahkan air dan garam. Masak 2 menit.', tl: 'Idagdag ang tubig at asin. Lutuin nang 2 minuto.' }, timer: 120 },
+      { t: { en: 'Serve with rice.', id: 'Sajikan dengan nasi.', tl: 'Ihain kasama ng kanin.' } }
+    ]
+  }
+];

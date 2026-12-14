@@ -1,0 +1,14 @@
+{
+  "name": "Dinner Helper",
+  "short_name": "Dinner",
+  "description": "What can I cook tonight? Simple family dinners in Bahasa Indonesia, Filipino and English.",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8EF",
+  "theme_color": "#C2410C",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

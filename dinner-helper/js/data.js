@@ -71,6 +71,13 @@ const ING = {
   rawrice:    { e: '🍚', n: { en: 'Uncooked rice', id: 'Beras', tl: 'Bigas' }, s: 'dry' },
   mincedchicken: { e: '🍗', n: { en: 'Minced chicken', id: 'Ayam cincang', tl: 'Giniling na manok' }, s: 'meat' },
   pasta:      { e: '🍝', n: { en: 'Short pasta', id: 'Pasta pendek', tl: 'Pasta' }, m: { en: 'Penne or macaroni', id: 'Makaroni', tl: 'Macaroni' }, s: 'dry', flags: ['gluten'] },
+  wings:      { e: '🍗', n: { en: 'Chicken wings', id: 'Sayap ayam', tl: 'Pakpak ng manok' }, s: 'meat' },
+  honey:      { e: '🍯', n: { en: 'Honey', id: 'Madu', tl: 'Pulot' }, s: 'dry' },
+  lemon:      { e: '🍋', n: { en: 'Lemon', id: 'Lemon', tl: 'Lemon' }, m: { tl: 'Dayap o lemon', id: 'Jeruk lemon' }, s: 'veg', pcg: 80 },
+  chestnut:   { e: '🌰', n: { en: 'Peeled chestnuts', id: 'Kastanye kupas', tl: 'Kastanyas (binalatan)' }, s: 'dry' },
+  pumpkin:    { e: '🎃', n: { en: 'Pumpkin', id: 'Labu kuning', tl: 'Kalabasa' }, s: 'veg' },
+  ribs:       { e: '🥩', n: { en: 'Pork ribs', id: 'Iga babi', tl: 'Tadyang ng baboy' }, m: { en: 'Cut in 4 cm pieces' }, s: 'meat', flags: ['pork'] },
+  sesame:     { e: '⚪', n: { en: 'White sesame seeds', id: 'Wijen putih', tl: 'Puting linga' }, s: 'dry' },
   water:      { e: '💧', n: { en: 'Water', id: 'Air', tl: 'Tubig' }, s: 'dry', noList: true }
 };
 
@@ -642,6 +649,140 @@ const RECIPES = [
       { t: { en: 'Cover and cook on low heat for 15 minutes.', id: 'Tutup dan masak api kecil 15 menit.', tl: 'Takpan at lutuin sa mahinang apoy nang 15 minuto.' }, timer: 900 },
       { t: { en: 'Add the carrot. Cook for 15 minutes.', id: 'Masukkan wortel. Masak 15 menit.', tl: 'Idagdag ang karot. Lutuin nang 15 minuto.' }, timer: 900 },
       { t: { en: 'Cook without the lid for 5 minutes until the sauce is thick.', id: 'Masak tanpa tutup 5 menit sampai kuah kental.', tl: 'Lutuin nang walang takip nang 5 minuto hanggang lumapot.' }, timer: 300 },
+      { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'sesame-honey-wings',
+    name: { en: 'Honey sesame chicken wings', id: 'Sayap ayam madu wijen', tl: 'Pakpak ng manok na pulot at linga' },
+    cuisine: 'chinese', main: 'chicken', time: 40, level: 'easy', base: 4,
+    tags: ['lunchbox'], equipment: ['wok'], hero: ['🍗','🍯'], color: '#F2DDB8',
+    ing: [
+      { k: 'wings', q: 800, u: 'g', f: 'pieces' },
+      { k: 'soysauce', q: 2, u: 'tbsp' },
+      { k: 'honey', q: 2, u: 'tbsp', sub: { en: 'Sugar, 1 tablespoon', id: 'Gula, 1 sdm', tl: 'Asukal, 1 kutsara' } },
+      { k: 'ginger', q: 10, u: 'g', f: 'sliced' },
+      { k: 'sesame', q: 1, u: 'tbsp' },
+      { k: 'water', q: 150, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Heat the oil on medium heat. Put in the wings.', id: 'Panaskan minyak api sedang. Masukkan sayap.', tl: 'Painitin ang mantika sa katamtamang apoy. Ilagay ang pakpak.' } },
+      { t: { en: 'Cook for 4 minutes on each side until golden.', id: 'Masak 4 menit tiap sisi sampai kecokelatan.', tl: 'Lutuin nang 4 minuto sa bawat panig hanggang mag-golden.' }, timer: 480 },
+      { t: { en: 'Add the ginger, soy sauce and water. Cover and cook for 12 minutes.', id: 'Masukkan jahe, kecap asin, dan air. Tutup dan masak 12 menit.', tl: 'Idagdag ang luya, toyo at tubig. Takpan at lutuin nang 12 minuto.' }, timer: 720 },
+      { t: { en: 'Open the lid. Add the honey. Cook until the sauce is sticky.', id: 'Buka tutup. Tambahkan madu. Masak sampai kuah lengket.', tl: 'Buksan ang takip. Idagdag ang pulot. Lutuin hanggang lumagkit ang sarsa.' } },
+      { t: { en: 'Sprinkle the sesame seeds. Mix well.', id: 'Taburi wijen. Aduk rata.', tl: 'Budburan ng linga. Haluing mabuti.' } }
+    ]
+  },
+  {
+    id: 'chestnut-chicken-pot',
+    name: { en: 'Chestnut chicken pot', id: 'Ayam kastanye', tl: 'Kaldero ng manok at kastanyas' },
+    cuisine: 'chinese', main: 'chicken', time: 45, level: 'easy', base: 4,
+    tags: ['onepot'], equipment: ['pot'], hero: ['🍗','🌰'], color: '#E8D3B5',
+    ing: [
+      { k: 'chickenpieces', q: 700, u: 'g', f: 'pieces' },
+      { k: 'chestnut', q: 200, u: 'g' },
+      { k: 'mushroom', q: 100, u: 'g', f: 'sliced' },
+      { k: 'ginger', q: 20, u: 'g', f: 'sliced' },
+      { k: 'soysauce', q: 2, u: 'tbsp' },
+      { k: 'sugar', q: 1, u: 'tsp' },
+      { k: 'water', q: 300, u: 'ml' },
+      { k: 'cornstarch', q: 1, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Mix the chicken with the soy sauce, sugar and cornstarch.', id: 'Campur ayam dengan kecap asin, gula, dan maizena.', tl: 'Paghaluin ang manok, toyo, asukal at gawgaw.' } },
+      { t: { en: 'Put the ginger and water in a pot. Boil.', id: 'Masukkan jahe dan air ke panci. Didihkan.', tl: 'Ilagay ang luya at tubig sa kaldero. Pakuluan.' } },
+      { t: { en: 'Add the chicken and chestnuts. Cover and cook for 20 minutes.', id: 'Masukkan ayam dan kastanye. Tutup dan masak 20 menit.', tl: 'Idagdag ang manok at kastanyas. Takpan at lutuin nang 20 minuto.' }, timer: 1200 },
+      { t: { en: 'Add the mushrooms. Cook for 8 minutes.', id: 'Masukkan jamur. Masak 8 menit.', tl: 'Idagdag ang kabute. Lutuin nang 8 minuto.' }, timer: 480 },
+      { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'lemon-honey-chicken',
+    name: { en: 'Lemon honey chicken', id: 'Ayam madu lemon', tl: 'Manok na lemon at pulot' },
+    cuisine: 'chinese', main: 'chicken', time: 30, level: 'easy', base: 4,
+    tags: ['quick','lunchbox'], equipment: ['wok'], hero: ['🍗','🍋'], color: '#FBF0B8',
+    ing: [
+      { k: 'chickenthigh', q: 500, u: 'g', f: 'bitesize' },
+      { k: 'lemon', q: 1, u: 'pc' },
+      { k: 'honey', q: 2, u: 'tbsp', sub: { en: 'Sugar, 1 tablespoon', id: 'Gula, 1 sdm', tl: 'Asukal, 1 kutsara' } },
+      { k: 'soysauce', q: 1, u: 'tbsp' },
+      { k: 'cornstarch', q: 1, u: 'tbsp' },
+      { k: 'salt', q: 0.5, u: 'tsp' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Mix the chicken with the salt, soy sauce and cornstarch.', id: 'Campur ayam dengan garam, kecap asin, dan maizena.', tl: 'Paghaluin ang manok, asin, toyo at gawgaw.' } },
+      { t: { en: 'Squeeze the lemon. Mix the juice with the honey.', id: 'Peras lemon. Campur airnya dengan madu.', tl: 'Pigaan ang lemon. Ihalo ang katas sa pulot.' } },
+      { t: { en: 'Heat the oil in a non-stick pan. Cook the chicken for 8 minutes. Turn sometimes.', id: 'Panaskan minyak di wajan anti lengket. Masak ayam 8 menit. Balik sesekali.', tl: 'Painitin ang mantika sa non-stick na kawali. Lutuin ang manok nang 8 minuto. Baligtarin paminsan-minsan.' }, timer: 480 },
+      { t: { en: 'Pour in the lemon honey. Cook for 2 minutes until sticky.', id: 'Tuang madu lemon. Masak 2 menit sampai lengket.', tl: 'Ibuhos ang lemon at pulot. Lutuin nang 2 minuto hanggang lumagkit.' }, timer: 120 },
+      { t: { en: 'Serve with rice.', id: 'Sajikan dengan nasi.', tl: 'Ihain kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'pumpkin-ribs-pot',
+    name: { en: 'Pumpkin and pork rib pot', id: 'Iga babi labu kuning', tl: 'Kaldero ng tadyang at kalabasa' },
+    cuisine: 'chinese', main: 'pork', time: 60, level: 'easy', base: 4,
+    tags: ['onepot'], equipment: ['pot'], hero: ['🎃','🥩'], color: '#F9DFB0',
+    ing: [
+      { k: 'ribs', q: 600, u: 'g' },
+      { k: 'pumpkin', q: 500, u: 'g', f: 'cubes' },
+      { k: 'ginger', q: 20, u: 'g', f: 'sliced' },
+      { k: 'soysauce', q: 1.5, u: 'tbsp' },
+      { k: 'salt', q: 0.5, u: 'tsp' },
+      { k: 'water', q: 200, u: 'ml' }
+    ],
+    steps: [
+      { t: { en: 'Boil the ribs in water for 5 minutes. Drain and rinse.', id: 'Rebus iga 5 menit. Tiriskan dan bilas.', tl: 'Pakuluan ang tadyang nang 5 minuto. Salain at banlawan.' }, timer: 300 },
+      { t: { en: 'Put the ribs, ginger, soy sauce and water in a pot.', id: 'Masukkan iga, jahe, kecap asin, dan air ke panci.', tl: 'Ilagay ang tadyang, luya, toyo at tubig sa kaldero.' } },
+      { t: { en: 'Cover and cook on low heat for 30 minutes.', id: 'Tutup dan masak api kecil 30 menit.', tl: 'Takpan at lutuin sa mahinang apoy nang 30 minuto.' }, timer: 1800 },
+      { t: { en: 'Add the pumpkin on top. Do not stir.', id: 'Taruh labu di atas. Jangan diaduk.', tl: 'Ilagay ang kalabasa sa ibabaw. Huwag haluin.' } },
+      { t: { en: 'Cover and cook for 15 minutes until soft.', id: 'Tutup dan masak 15 menit sampai lembut.', tl: 'Takpan at lutuin nang 15 minuto hanggang lumambot.' }, timer: 900 },
+      { t: { en: 'Add the salt. Stir gently. Serve hot.', id: 'Tambahkan garam. Aduk pelan. Sajikan hangat.', tl: 'Idagdag ang asin. Haluin nang marahan. Ihain nang mainit.' } }
+    ]
+  },
+  {
+    id: 'oyster-sauce-wings',
+    name: { en: 'Oyster sauce chicken wings', id: 'Sayap ayam saus tiram', tl: 'Pakpak ng manok sa oyster sauce' },
+    cuisine: 'chinese', main: 'chicken', time: 35, level: 'easy', base: 4,
+    tags: ['lunchbox'], equipment: ['wok'], hero: ['🍗','🦪'], color: '#EBD2B5',
+    ing: [
+      { k: 'wings', q: 800, u: 'g', f: 'pieces' },
+      { k: 'oystersauce', q: 3, u: 'tbsp' },
+      { k: 'soysauce', q: 1, u: 'tbsp' },
+      { k: 'sugar', q: 1, u: 'tsp' },
+      { k: 'ginger', q: 10, u: 'g', f: 'sliced' },
+      { k: 'water', q: 150, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Heat the oil. Cook the wings for 4 minutes on each side.', id: 'Panaskan minyak. Masak sayap 4 menit tiap sisi.', tl: 'Painitin ang mantika. Lutuin ang pakpak nang 4 minuto sa bawat panig.' }, timer: 480 },
+      { t: { en: 'Add the ginger, oyster sauce, soy sauce, sugar and water.', id: 'Masukkan jahe, saus tiram, kecap asin, gula, dan air.', tl: 'Idagdag ang luya, oyster sauce, toyo, asukal at tubig.' } },
+      { t: { en: 'Cover and cook for 12 minutes.', id: 'Tutup dan masak 12 menit.', tl: 'Takpan at lutuin nang 12 minuto.' }, timer: 720 },
+      { t: { en: 'Open the lid. Cook until the sauce is thick. Turn the wings.', id: 'Buka tutup. Masak sampai kuah kental. Balik sayap.', tl: 'Buksan ang takip. Lutuin hanggang lumapot ang sarsa. Baligtarin ang pakpak.' } },
+      { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'ginger-wings-pot',
+    name: { en: 'Ginger and spring onion chicken wing pot', id: 'Sayap ayam jahe daun bawang', tl: 'Kaldero ng pakpak na luya at dahon ng sibuyas' },
+    cuisine: 'chinese', main: 'chicken', time: 35, level: 'easy', base: 4,
+    tags: ['onepot'], equipment: ['pot'], hero: ['🍗','🫚'], color: '#E9E0C6',
+    ing: [
+      { k: 'wings', q: 800, u: 'g', f: 'pieces' },
+      { k: 'ginger', q: 40, u: 'g', f: 'sliced' },
+      { k: 'springonion', q: 40, u: 'g', f: 'pieces' },
+      { k: 'garlic', q: 3, u: 'clove', f: 'crushed' },
+      { k: 'soysauce', q: 2, u: 'tbsp' },
+      { k: 'sugar', q: 1, u: 'tsp' },
+      { k: 'water', q: 100, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Heat the oil in a pot. Fry the ginger and garlic for 1 minute.', id: 'Panaskan minyak di panci. Tumis jahe dan bawang putih 1 menit.', tl: 'Painitin ang mantika sa kaldero. Igisa ang luya at bawang nang 1 minuto.' }, timer: 60 },
+      { t: { en: 'Add the wings. Cook for 5 minutes.', id: 'Masukkan sayap. Masak 5 menit.', tl: 'Idagdag ang pakpak. Lutuin nang 5 minuto.' }, timer: 300 },
+      { t: { en: 'Add the soy sauce, sugar and water. Cover and cook for 15 minutes.', id: 'Masukkan kecap asin, gula, dan air. Tutup dan masak 15 menit.', tl: 'Idagdag ang toyo, asukal at tubig. Takpan at lutuin nang 15 minuto.' }, timer: 900 },
+      { t: { en: 'Add the spring onion. Cook for 2 minutes.', id: 'Masukkan daun bawang. Masak 2 menit.', tl: 'Idagdag ang dahon ng sibuyas. Lutuin nang 2 minuto.' }, timer: 120 },
       { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
     ]
   }

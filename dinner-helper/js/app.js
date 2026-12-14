@@ -8,7 +8,7 @@
   const store = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } };
 
   const DEFAULT_PROFILE = {
-    size: 4, allergies: [], avoid: [], notes: '', cuisine: 'mixed',
+    size: 4, allergies: [], avoid: ['spicy'], notes: 'No shrimp or prawn. No red wine. No pesto. Low oil. No pho.', cuisine: 'mixed',
     equipment: ['ricecooker', 'wok', 'pot'], maxTime: 60, budget: 'medium', set: false
   };
 

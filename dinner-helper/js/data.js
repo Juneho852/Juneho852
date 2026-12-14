@@ -1116,5 +1116,43 @@ const RECIPES = [
       { t: { en: 'Add the cabbage and the sauce. Cook for 3 minutes.', id: 'Masukkan kol dan saus. Masak 3 menit.', tl: 'Idagdag ang repolyo at sarsa. Lutuin nang 3 minuto.' }, timer: 180 },
       { t: { en: 'Add the udon. Mix for 2 minutes. Serve hot.', id: 'Masukkan udon. Aduk 2 menit. Sajikan hangat.', tl: 'Idagdag ang udon. Haluin nang 2 minuto. Ihain nang mainit.' }, timer: 120 }
     ]
+  },
+  {
+    id: 'rice-cooker-rice',
+    name: { en: 'How to make steamed rice in a rice cooker', id: 'Cara membuat nasi putih dengan rice cooker', tl: 'Paano magsaing sa rice cooker' },
+    cuisine: 'mixed', main: 'rice', time: 35, level: 'easy', base: 4,
+    tags: ['basic'], equipment: ['ricecooker'], hero: ['🍚','💧'], color: '#F7F3EA',
+    ing: [
+      { k: 'rawrice', q: 300, u: 'g' },
+      { k: 'water', q: 400, u: 'ml' }
+    ],
+    steps: [
+      { t: { en: 'Put the rice in a bowl. Add water and rub gently. Pour the cloudy water away.', id: 'Taruh beras di mangkuk. Tambah air dan gosok pelan. Buang air keruhnya.', tl: 'Ilagay ang bigas sa mangkok. Magdagdag ng tubig at kuskusin nang marahan. Itapon ang malabong tubig.' } },
+      { t: { en: 'Wash 2 more times until the water is almost clear.', id: 'Cuci 2 kali lagi sampai air hampir bening.', tl: 'Hugasan ng 2 beses pa hanggang halos malinaw ang tubig.' } },
+      { t: { en: 'Put the rice in the rice cooker. Add 400 ml of water.', id: 'Masukkan beras ke rice cooker. Tambah 400 ml air.', tl: 'Ilagay ang bigas sa rice cooker. Magdagdag ng 400 ml na tubig.' } },
+      { t: { en: 'Level the rice with your hand. The water should be 1 cm above the rice.', id: 'Ratakan beras dengan tangan. Air harus 1 cm di atas beras.', tl: 'Patagin ang bigas gamit ang kamay. Dapat 1 cm ang taas ng tubig sa bigas.' } },
+      { t: { en: 'Close the lid. Press the cook button.', id: 'Tutup. Tekan tombol masak.', tl: 'Isara ang takip. Pindutin ang cook.' } },
+      { t: { en: 'When it clicks, wait 10 minutes. Do not open the lid.', id: 'Setelah klik, tunggu 10 menit. Jangan buka tutup.', tl: 'Pag nag-click, maghintay ng 10 minuto. Huwag buksan ang takip.' }, timer: 600 },
+      { t: { en: 'Open the lid. Fluff the rice with a spoon.', id: 'Buka tutup. Gemburkan nasi dengan sendok.', tl: 'Buksan ang takip. Haluin ang kanin gamit ang kutsara.' } }
+    ]
+  },
+  {
+    id: 'pot-rice',
+    name: { en: 'How to make steamed rice in a pot', id: 'Cara membuat nasi putih dengan panci', tl: 'Paano magsaing sa kaldero' },
+    cuisine: 'mixed', main: 'rice', time: 40, level: 'easy', base: 4,
+    tags: ['basic'], equipment: ['pot'], hero: ['🍚','💧'], color: '#F7F3EA',
+    ing: [
+      { k: 'rawrice', q: 300, u: 'g' },
+      { k: 'water', q: 400, u: 'ml' }
+    ],
+    steps: [
+      { t: { en: 'Put the rice in a bowl. Add water and rub gently. Pour the cloudy water away.', id: 'Taruh beras di mangkuk. Tambah air dan gosok pelan. Buang air keruhnya.', tl: 'Ilagay ang bigas sa mangkok. Magdagdag ng tubig at kuskusin nang marahan. Itapon ang malabong tubig.' } },
+      { t: { en: 'Wash 2 more times until the water is almost clear.', id: 'Cuci 2 kali lagi sampai air hampir bening.', tl: 'Hugasan ng 2 beses pa hanggang halos malinaw ang tubig.' } },
+      { t: { en: 'Put the rice in a pot. Add 400 ml of water.', id: 'Masukkan beras ke panci. Tambah 400 ml air.', tl: 'Ilagay ang bigas sa kaldero. Magdagdag ng 400 ml na tubig.' } },
+      { t: { en: 'Boil on high heat with the lid off.', id: 'Didihkan api besar tanpa tutup.', tl: 'Pakuluan sa malakas na apoy nang walang takip.' } },
+      { t: { en: 'When the water is gone from the top, turn to the lowest heat. Cover.', id: 'Saat air di atas habis, kecilkan api sekecil mungkin. Tutup.', tl: 'Pag wala nang tubig sa ibabaw, hinaan ang apoy. Takpan.' } },
+      { t: { en: 'Cook for 15 minutes. Do not open the lid.', id: 'Masak 15 menit. Jangan buka tutup.', tl: 'Lutuin nang 15 minuto. Huwag buksan ang takip.' }, timer: 900 },
+      { t: { en: 'Turn off the heat. Wait 10 minutes. Fluff the rice.', id: 'Matikan api. Tunggu 10 menit. Gemburkan nasi.', tl: 'Patayin ang apoy. Maghintay ng 10 minuto. Haluin ang kanin.' }, timer: 600 }
+    ]
   }
 ];

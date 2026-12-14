@@ -38,6 +38,7 @@ const UI = {
   main_tofu: { en: 'Tofu', id: 'Tahu', tl: 'Tokwa' },
   main_pork: { en: 'Pork', id: 'Babi', tl: 'Baboy' },
   main_beef: { en: 'Beef', id: 'Sapi', tl: 'Baka' },
+  main_rice: { en: 'Rice', id: 'Nasi', tl: 'Kanin' },
   main_vegetables: { en: 'Vegetables', id: 'Sayur', tl: 'Gulay' },
 
   flag_pork: { en: 'Pork', id: 'Babi', tl: 'Baboy' },
@@ -177,4 +178,4 @@ const FLAG_ICONS = {
   egg: '🥚', dairy: '🥛', gluten: '🌾', spicy: '🌶️', alcohol: '🍷'
 };
 const EQ_ICONS = { ricecooker: '🍚', wok: '🍳', pot: '🍲', steamer: '♨️', oven: '🔥', blender: '🌀', airfryer: '💨' };
-const MAIN_ICONS = { chicken: '🍗', fish: '🐟', egg: '🥚', tofu: '⬜', pork: '🐷', beef: '🐮', vegetables: '🥬' };
+const MAIN_ICONS = { chicken: '🍗', fish: '🐟', egg: '🥚', tofu: '⬜', pork: '🐷', beef: '🐮', vegetables: '🥬', rice: '🍚' };

@@ -149,6 +149,7 @@
   function homePool() {
     const f = S.homeFilters;
     return RECIPES.filter(isVisible).filter(r => {
+      if (r.tags.includes('basic')) return false;
       if (r.time > (S.profile.maxTime || 999) && !f.includes('quick')) return false;
       if (f.includes('quick') && r.time > 30) return false;
       if (f.includes('onepot') && !r.tags.includes('onepot')) return false;

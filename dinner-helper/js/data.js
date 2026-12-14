@@ -78,6 +78,7 @@ const ING = {
   pumpkin:    { e: '🎃', n: { en: 'Pumpkin', id: 'Labu kuning', tl: 'Kalabasa' }, s: 'veg' },
   ribs:       { e: '🥩', n: { en: 'Pork ribs', id: 'Iga babi', tl: 'Tadyang ng baboy' }, m: { en: 'Cut in 4 cm pieces' }, s: 'meat', flags: ['pork'] },
   sesame:     { e: '⚪', n: { en: 'White sesame seeds', id: 'Wijen putih', tl: 'Puting linga' }, s: 'dry' },
+  milk:       { e: '🥛', n: { en: 'Milk', id: 'Susu cair', tl: 'Gatas' }, s: 'dairy', flags: ['dairy'] },
   water:      { e: '💧', n: { en: 'Water', id: 'Air', tl: 'Tubig' }, s: 'dry', noList: true }
 };
 
@@ -784,6 +785,169 @@ const RECIPES = [
       { t: { en: 'Add the soy sauce, sugar and water. Cover and cook for 15 minutes.', id: 'Masukkan kecap asin, gula, dan air. Tutup dan masak 15 menit.', tl: 'Idagdag ang toyo, asukal at tubig. Takpan at lutuin nang 15 minuto.' }, timer: 900 },
       { t: { en: 'Add the spring onion. Cook for 2 minutes.', id: 'Masukkan daun bawang. Masak 2 menit.', tl: 'Idagdag ang dahon ng sibuyas. Lutuin nang 2 minuto.' }, timer: 120 },
       { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'beef-mushroom-rice',
+    name: { en: 'Rice cooker beef and mushroom rice', id: 'Nasi rice cooker sapi jamur', tl: 'Kanin sa rice cooker na baka at kabute' },
+    cuisine: 'chinese', main: 'beef', time: 45, level: 'easy', base: 4,
+    tags: ['onepot','lunchbox'], equipment: ['ricecooker'], hero: ['🍚','🥩'], color: '#EFE0C8',
+    ing: [
+      { k: 'rawrice', q: 300, u: 'g' },
+      { k: 'beef', q: 250, u: 'g', f: 'strips' },
+      { k: 'mushroom', q: 100, u: 'g', f: 'sliced' },
+      { k: 'soysauce', q: 2, u: 'tbsp' },
+      { k: 'cornstarch', q: 1, u: 'tsp' },
+      { k: 'ginger', q: 10, u: 'g', f: 'minced' },
+      { k: 'water', q: 400, u: 'ml' },
+      { k: 'springonion', q: 15, u: 'g', f: 'chopped' }
+    ],
+    steps: [
+      { t: { en: 'Wash the rice. Put it in the rice cooker with the water.', id: 'Cuci beras. Masukkan ke rice cooker dengan air.', tl: 'Hugasan ang bigas. Ilagay sa rice cooker kasama ang tubig.' } },
+      { t: { en: 'Mix the beef with 1 tablespoon of soy sauce, the cornstarch and the ginger.', id: 'Campur daging dengan 1 sdm kecap asin, maizena, dan jahe.', tl: 'Paghaluin ang baka, 1 kutsarang toyo, gawgaw at luya.' } },
+      { t: { en: 'Put the beef and mushrooms on top of the rice. Do not stir.', id: 'Taruh daging dan jamur di atas nasi. Jangan diaduk.', tl: 'Ilagay ang baka at kabute sa ibabaw ng bigas. Huwag haluin.' } },
+      { t: { en: 'Press the cook button. Wait until it clicks.', id: 'Tekan tombol masak. Tunggu sampai klik.', tl: 'Pindutin ang cook. Hintayin hanggang mag-click.' } },
+      { t: { en: 'Rest for 10 minutes with the lid closed.', id: 'Diamkan 10 menit dengan tutup tertutup.', tl: 'Hayaan nang 10 minuto na nakasara ang takip.' }, timer: 600 },
+      { t: { en: 'Add the rest of the soy sauce and the spring onion. Mix.', id: 'Tambahkan sisa kecap asin dan daun bawang. Aduk.', tl: 'Idagdag ang natitirang toyo at dahon ng sibuyas. Haluin.' } }
+    ]
+  },
+  {
+    id: 'tomato-beef-egg-rice',
+    name: { en: 'Tomato beef rice with soft egg', id: 'Nasi sapi tomat telur', tl: 'Kanin na baka, kamatis at itlog' },
+    cuisine: 'chinese', main: 'beef', time: 25, level: 'easy', base: 4,
+    tags: ['quick'], equipment: ['wok'], hero: ['🥩','🍅'], color: '#F8D8C4',
+    ing: [
+      { k: 'rice', q: 600, u: 'g' },
+      { k: 'beef', q: 250, u: 'g', f: 'thinslices' },
+      { k: 'tomato', q: 3, u: 'pc', f: 'wedges' },
+      { k: 'egg', q: 3, u: 'pc', f: 'beaten' },
+      { k: 'soysauce', q: 1.5, u: 'tbsp' },
+      { k: 'sugar', q: 1, u: 'tsp' },
+      { k: 'cornstarch', q: 1, u: 'tsp' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Mix the beef with the cornstarch and half of the soy sauce.', id: 'Campur daging dengan maizena dan setengah kecap asin.', tl: 'Paghaluin ang baka, gawgaw at kalahati ng toyo.' } },
+      { t: { en: 'Heat the oil. Fry the beef for 2 minutes. Take it out.', id: 'Panaskan minyak. Tumis daging 2 menit. Angkat.', tl: 'Painitin ang mantika. Igisa ang baka nang 2 minuto. Hanguin.' }, timer: 120 },
+      { t: { en: 'Add the tomato and sugar. Cook for 6 minutes until soft.', id: 'Masukkan tomat dan gula. Masak 6 menit sampai lembut.', tl: 'Idagdag ang kamatis at asukal. Lutuin nang 6 minuto hanggang lumambot.' }, timer: 360 },
+      { t: { en: 'Put the beef back in with the rest of the soy sauce.', id: 'Masukkan lagi daging dengan sisa kecap asin.', tl: 'Ibalik ang baka kasama ang natitirang toyo.' } },
+      { t: { en: 'Pour in the eggs. Stir gently for 30 seconds.', id: 'Tuang telur. Aduk pelan 30 detik.', tl: 'Ibuhos ang itlog. Haluin nang marahan nang 30 segundo.' }, timer: 30 },
+      { t: { en: 'Pour over hot rice.', id: 'Tuang di atas nasi hangat.', tl: 'Ibuhos sa mainit na kanin.' } }
+    ]
+  },
+  {
+    id: 'tomato-beef-tofu-pot',
+    name: { en: 'Tomato beef and tofu pot', id: 'Panci sapi tomat tahu', tl: 'Kaldero ng baka, kamatis at tokwa' },
+    cuisine: 'chinese', main: 'beef', time: 30, level: 'easy', base: 4,
+    tags: ['onepot'], equipment: ['pot'], hero: ['🥩','⬜'], color: '#F6D9CB',
+    ing: [
+      { k: 'beef', q: 250, u: 'g', f: 'thinslices' },
+      { k: 'tofu', q: 400, u: 'g', f: 'cubes' },
+      { k: 'tomato', q: 3, u: 'pc', f: 'wedges' },
+      { k: 'onion', q: 1, u: 'pc', f: 'sliced' },
+      { k: 'soysauce', q: 1.5, u: 'tbsp' },
+      { k: 'sugar', q: 1, u: 'tsp' },
+      { k: 'water', q: 300, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Heat the oil in a pot. Fry the onion for 2 minutes.', id: 'Panaskan minyak di panci. Tumis bawang bombay 2 menit.', tl: 'Painitin ang mantika sa kaldero. Igisa ang sibuyas nang 2 minuto.' }, timer: 120 },
+      { t: { en: 'Add the tomato. Cook for 5 minutes until soft.', id: 'Masukkan tomat. Masak 5 menit sampai lembut.', tl: 'Idagdag ang kamatis. Lutuin nang 5 minuto hanggang lumambot.' }, timer: 300 },
+      { t: { en: 'Add the water, soy sauce and sugar. Boil.', id: 'Tambahkan air, kecap asin, dan gula. Didihkan.', tl: 'Idagdag ang tubig, toyo at asukal. Pakuluan.' } },
+      { t: { en: 'Add the tofu. Cook for 8 minutes.', id: 'Masukkan tahu. Masak 8 menit.', tl: 'Idagdag ang tokwa. Lutuin nang 8 minuto.' }, timer: 480 },
+      { t: { en: 'Add the beef. Cook for 2 minutes. Serve with rice.', id: 'Masukkan daging. Masak 2 menit. Sajikan dengan nasi.', tl: 'Idagdag ang baka. Lutuin nang 2 minuto. Ihain kasama ng kanin.' }, timer: 120 }
+    ]
+  },
+  {
+    id: 'milky-beef-pasta',
+    name: { en: 'Milky beef pasta', id: 'Pasta sapi saus susu', tl: 'Pasta na baka sa gatas' },
+    cuisine: 'chinese', main: 'beef', time: 30, level: 'easy', base: 4,
+    tags: ['onepot'], equipment: ['pot','wok'], hero: ['🍝','🥩'], color: '#F5ECD9',
+    ing: [
+      { k: 'pasta', q: 300, u: 'g' },
+      { k: 'beef', q: 250, u: 'g', f: 'strips' },
+      { k: 'milk', q: 300, u: 'ml' },
+      { k: 'onion', q: 1, u: 'pc', f: 'chopped' },
+      { k: 'garlic', q: 3, u: 'clove', f: 'minced' },
+      { k: 'cornstarch', q: 1, u: 'tsp' },
+      { k: 'salt', q: 1, u: 'tsp' },
+      { k: 'pepper', q: 0.5, u: 'tsp' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Boil the pasta for 10 minutes. Drain.', id: 'Rebus pasta 10 menit. Tiriskan.', tl: 'Pakuluan ang pasta nang 10 minuto. Salain.' }, timer: 600 },
+      { t: { en: 'Heat the oil. Fry the onion and garlic for 2 minutes.', id: 'Panaskan minyak. Tumis bawang bombay dan bawang putih 2 menit.', tl: 'Painitin ang mantika. Igisa ang sibuyas at bawang nang 2 minuto.' }, timer: 120 },
+      { t: { en: 'Add the beef. Cook for 4 minutes.', id: 'Masukkan daging. Masak 4 menit.', tl: 'Idagdag ang baka. Lutuin nang 4 minuto.' }, timer: 240 },
+      { t: { en: 'Mix the cornstarch into the cold milk. Pour it in.', id: 'Campur maizena ke susu dingin. Tuang ke dalam.', tl: 'Ihalo ang gawgaw sa malamig na gatas. Ibuhos.' } },
+      { t: { en: 'Add the salt and pepper. Cook on low heat for 3 minutes.', id: 'Tambahkan garam dan merica. Masak api kecil 3 menit.', tl: 'Idagdag ang asin at paminta. Lutuin sa mahinang apoy nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the pasta. Mix well.', id: 'Masukkan pasta. Aduk rata.', tl: 'Idagdag ang pasta. Haluing mabuti.' } }
+    ]
+  },
+  {
+    id: 'honey-pepper-beef',
+    name: { en: 'Honey pepper beef cubes with potato', id: 'Daging sapi madu lada kentang', tl: 'Baka at patatas na pulot at paminta' },
+    cuisine: 'chinese', main: 'beef', time: 35, level: 'easy', base: 4,
+    tags: ['quick'], equipment: ['wok'], hero: ['🥩','🥔'], color: '#EBD8BF',
+    ing: [
+      { k: 'beef', q: 350, u: 'g', f: 'cubes' },
+      { k: 'potato', q: 3, u: 'pc', f: 'cubes' },
+      { k: 'garlic', q: 3, u: 'clove', f: 'minced' },
+      { k: 'soysauce', q: 1.5, u: 'tbsp' },
+      { k: 'honey', q: 1.5, u: 'tbsp', sub: { en: 'Sugar, 1 tablespoon', id: 'Gula, 1 sdm', tl: 'Asukal, 1 kutsara' } },
+      { k: 'pepper', q: 1, u: 'tsp' },
+      { k: 'water', q: 100, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Boil the potato for 8 minutes. Drain.', id: 'Rebus kentang 8 menit. Tiriskan.', tl: 'Pakuluan ang patatas nang 8 minuto. Salain.' }, timer: 480 },
+      { t: { en: 'Mix the beef with the soy sauce and half of the pepper.', id: 'Campur daging dengan kecap asin dan setengah merica.', tl: 'Paghaluin ang baka, toyo at kalahati ng paminta.' } },
+      { t: { en: 'Heat the oil on high heat. Fry the beef for 3 minutes.', id: 'Panaskan minyak api besar. Tumis daging 3 menit.', tl: 'Painitin ang mantika sa malakas na apoy. Igisa ang baka nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the garlic and potato. Fry for 3 minutes.', id: 'Masukkan bawang putih dan kentang. Tumis 3 menit.', tl: 'Idagdag ang bawang at patatas. Igisa nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the honey, water and the rest of the pepper. Cook until sticky.', id: 'Tambahkan madu, air, dan sisa merica. Masak sampai lengket.', tl: 'Idagdag ang pulot, tubig at natitirang paminta. Lutuin hanggang lumagkit.' } }
+    ]
+  },
+  {
+    id: 'pork-patty-egg',
+    name: { en: 'Steamed pork patty with egg', id: 'Pepes babi cincang telur', tl: 'Steamed na giniling na baboy at itlog' },
+    cuisine: 'chinese', main: 'pork', time: 25, level: 'easy', base: 4,
+    tags: ['quick','lunchbox'], equipment: ['steamer','pot'], hero: ['🥩','🥚'], color: '#F2DCC4',
+    ing: [
+      { k: 'mincedpork', q: 300, u: 'g' },
+      { k: 'egg', q: 3, u: 'pc' },
+      { k: 'soysauce', q: 1.5, u: 'tbsp' },
+      { k: 'cornstarch', q: 1, u: 'tbsp' },
+      { k: 'ginger', q: 10, u: 'g', f: 'minced' },
+      { k: 'water', q: 3, u: 'tbsp' },
+      { k: 'springonion', q: 15, u: 'g', f: 'chopped' }
+    ],
+    steps: [
+      { t: { en: 'Mix the pork, soy sauce, cornstarch, ginger and water. Stir until sticky.', id: 'Campur daging babi, kecap asin, maizena, jahe, dan air. Aduk sampai lengket.', tl: 'Paghaluin ang giniling, toyo, gawgaw, luya at tubig. Haluin hanggang dumikit.' } },
+      { t: { en: 'Spread flat on a plate.', id: 'Ratakan di piring.', tl: 'Ilatag sa plato.' } },
+      { t: { en: 'Make 3 small holes. Crack an egg into each.', id: 'Buat 3 lubang kecil. Pecahkan telur ke tiap lubang.', tl: 'Gumawa ng 3 maliit na butas. Bitakin ang itlog sa bawat isa.' } },
+      { t: { en: 'Steam with the lid on for 15 minutes.', id: 'Kukus dengan tutup 15 menit.', tl: 'I-steam nang nakatakip nang 15 minuto.' }, timer: 900 },
+      { t: { en: 'Sprinkle the spring onion. Serve with rice.', id: 'Taburi daun bawang. Sajikan dengan nasi.', tl: 'Budburan ng dahon ng sibuyas. Ihain kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'spinach-minced-pork',
+    name: { en: 'Spinach with minced pork sauce', id: 'Bayam saus daging cincang', tl: 'Spinach na may giniling na baboy' },
+    cuisine: 'chinese', main: 'pork', time: 20, level: 'easy', base: 4,
+    tags: ['quick'], equipment: ['wok'], hero: ['🥬','🥩'], color: '#DCEBCB',
+    ing: [
+      { k: 'spinach', q: 400, u: 'g', f: 'pieces' },
+      { k: 'mincedpork', q: 150, u: 'g' },
+      { k: 'garlic', q: 3, u: 'clove', f: 'minced' },
+      { k: 'soysauce', q: 1.5, u: 'tbsp' },
+      { k: 'cornstarch', q: 1, u: 'tsp' },
+      { k: 'water', q: 150, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Boil the spinach for 1 minute. Drain. Put on a plate.', id: 'Rebus bayam 1 menit. Tiriskan. Taruh di piring.', tl: 'Pakuluan ang spinach nang 1 minuto. Salain. Ilagay sa plato.' }, timer: 60 },
+      { t: { en: 'Heat the oil. Fry the garlic for 30 seconds.', id: 'Panaskan minyak. Tumis bawang putih 30 detik.', tl: 'Painitin ang mantika. Igisa ang bawang nang 30 segundo.' }, timer: 30 },
+      { t: { en: 'Add the pork. Fry for 4 minutes.', id: 'Masukkan daging babi. Tumis 4 menit.', tl: 'Idagdag ang giniling. Igisa nang 4 minuto.' }, timer: 240 },
+      { t: { en: 'Mix the cornstarch, soy sauce and water. Pour in.', id: 'Campur maizena, kecap asin, dan air. Tuang ke dalam.', tl: 'Paghaluin ang gawgaw, toyo at tubig. Ibuhos.' } },
+      { t: { en: 'Stir until thick. Pour over the spinach.', id: 'Aduk sampai kental. Siram ke bayam.', tl: 'Haluin hanggang lumapot. Ibuhos sa spinach.' } }
     ]
   }
 ];

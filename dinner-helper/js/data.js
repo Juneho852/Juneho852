@@ -79,6 +79,16 @@ const ING = {
   ribs:       { e: '🥩', n: { en: 'Pork ribs', id: 'Iga babi', tl: 'Tadyang ng baboy' }, m: { en: 'Cut in 4 cm pieces' }, s: 'meat', flags: ['pork'] },
   sesame:     { e: '⚪', n: { en: 'White sesame seeds', id: 'Wijen putih', tl: 'Puting linga' }, s: 'dry' },
   milk:       { e: '🥛', n: { en: 'Milk', id: 'Susu cair', tl: 'Gatas' }, s: 'dairy', flags: ['dairy'] },
+  noodles:    { e: '🍜', n: { en: 'Rice vermicelli', id: 'Bihun', tl: 'Bihon' }, s: 'dry' },
+  udon:       { e: '🍜', n: { en: 'Udon noodles', id: 'Mi udon', tl: 'Udon' }, s: 'dry', flags: ['gluten'] },
+  fuzzymelon: { e: '🥒', n: { en: 'Fuzzy melon', id: 'Beligo kecil', tl: 'Fuzzy melon' }, m: { en: 'Jit gua, hairy gourd', id: 'Labu siam jepang', tl: 'Upo (similar)' }, s: 'veg' },
+  leanpork:   { e: '🥩', n: { en: 'Lean pork', id: 'Daging babi tanpa lemak', tl: 'Lean na baboy' }, s: 'meat', flags: ['pork'] },
+  snowfungus: { e: '🤍', n: { en: 'Snow fungus', id: 'Jamur salju', tl: 'Snow fungus' }, m: { en: 'Dried, soaked 30 minutes' }, s: 'dry' },
+  apple:      { e: '🍎', n: { en: 'Apple', id: 'Apel', tl: 'Mansanas' }, s: 'veg', pcg: 180 },
+  reddate:    { e: '🔴', n: { en: 'Red dates', id: 'Angco merah', tl: 'Pulang jujube' }, m: { en: 'Jujube' }, s: 'dry' },
+  soymilk:    { e: '🥛', n: { en: 'Unsweetened soy milk', id: 'Susu kedelai tawar', tl: 'Gatas ng soya (walang asukal)' }, s: 'dairy' },
+  coconutwater:{ e: '🥥', n: { en: 'Coconut water', id: 'Air kelapa', tl: 'Buko juice' }, s: 'dry' },
+  lemonjuice: { e: '🍋', n: { en: 'Lemon', id: 'Lemon', tl: 'Lemon' }, s: 'veg', pcg: 80 },
   water:      { e: '💧', n: { en: 'Water', id: 'Air', tl: 'Tubig' }, s: 'dry', noList: true }
 };
 
@@ -948,6 +958,163 @@ const RECIPES = [
       { t: { en: 'Add the pork. Fry for 4 minutes.', id: 'Masukkan daging babi. Tumis 4 menit.', tl: 'Idagdag ang giniling. Igisa nang 4 minuto.' }, timer: 240 },
       { t: { en: 'Mix the cornstarch, soy sauce and water. Pour in.', id: 'Campur maizena, kecap asin, dan air. Tuang ke dalam.', tl: 'Paghaluin ang gawgaw, toyo at tubig. Ibuhos.' } },
       { t: { en: 'Stir until thick. Pour over the spinach.', id: 'Aduk sampai kental. Siram ke bayam.', tl: 'Haluin hanggang lumapot. Ibuhos sa spinach.' } }
+    ]
+  },
+  {
+    id: 'fried-vermicelli',
+    name: { en: 'Home-style fried rice vermicelli', id: 'Bihun goreng rumahan', tl: 'Ginisang bihon' },
+    cuisine: 'chinese', main: 'egg', time: 25, level: 'easy', base: 4,
+    tags: ['quick','lunchbox'], equipment: ['wok'], hero: ['🍜','🥕'], color: '#F6E6BF',
+    ing: [
+      { k: 'noodles', q: 200, u: 'g' },
+      { k: 'egg', q: 2, u: 'pc', f: 'beaten' },
+      { k: 'leanpork', q: 150, u: 'g', f: 'strips' },
+      { k: 'carrot', q: 1, u: 'pc', f: 'strips' },
+      { k: 'cabbage', q: 200, u: 'g', f: 'strips' },
+      { k: 'soysauce', q: 2, u: 'tbsp' },
+      { k: 'water', q: 100, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Soak the noodles in warm water for 10 minutes. Drain.', id: 'Rendam bihun dalam air hangat 10 menit. Tiriskan.', tl: 'Ibabad ang bihon sa maligamgam na tubig nang 10 minuto. Salain.' }, timer: 600 },
+      { t: { en: 'Heat the oil. Scramble the eggs. Take them out.', id: 'Panaskan minyak. Orak-arik telur. Angkat.', tl: 'Painitin ang mantika. Lutuin ang binating itlog. Hanguin.' } },
+      { t: { en: 'Fry the pork for 3 minutes.', id: 'Tumis daging babi 3 menit.', tl: 'Igisa ang baboy nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the carrot and cabbage. Fry for 3 minutes.', id: 'Masukkan wortel dan kol. Tumis 3 menit.', tl: 'Idagdag ang karot at repolyo. Igisa nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the water and soy sauce. Boil.', id: 'Tambahkan air dan kecap asin. Didihkan.', tl: 'Idagdag ang tubig at toyo. Pakuluan.' } },
+      { t: { en: 'Add the noodles and eggs. Mix for 2 minutes.', id: 'Masukkan bihun dan telur. Aduk 2 menit.', tl: 'Idagdag ang bihon at itlog. Haluin nang 2 minuto.' }, timer: 120 }
+    ]
+  },
+  {
+    id: 'fuzzy-melon-soup',
+    name: { en: 'Fuzzy melon and pork soup', id: 'Sup beligo daging', tl: 'Sabaw ng fuzzy melon at baboy' },
+    cuisine: 'chinese', main: 'vegetables', time: 60, level: 'easy', base: 4,
+    tags: ['soup'], equipment: ['pot'], hero: ['🥒','🥩'], color: '#E1EFD2',
+    ing: [
+      { k: 'fuzzymelon', q: 600, u: 'g', f: 'pieces', sub: { en: 'Chayote or winter melon', id: 'Labu siam', tl: 'Sayote' } },
+      { k: 'leanpork', q: 250, u: 'g', f: 'bitesize' },
+      { k: 'ginger', q: 15, u: 'g', f: 'sliced' },
+      { k: 'reddate', q: 4, u: 'pc', opt: true },
+      { k: 'water', q: 1500, u: 'ml' },
+      { k: 'salt', q: 1, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Boil the pork in water for 3 minutes. Drain and rinse.', id: 'Rebus daging babi 3 menit. Tiriskan dan bilas.', tl: 'Pakuluan ang baboy nang 3 minuto. Salain at banlawan.' }, timer: 180 },
+      { t: { en: 'Put the water, pork, ginger and red dates in a pot. Boil.', id: 'Masukkan air, daging, jahe, dan angco ke panci. Didihkan.', tl: 'Ilagay ang tubig, baboy, luya at pulang jujube sa kaldero. Pakuluan.' } },
+      { t: { en: 'Cover and cook on low heat for 30 minutes.', id: 'Tutup dan masak api kecil 30 menit.', tl: 'Takpan at lutuin sa mahinang apoy nang 30 minuto.' }, timer: 1800 },
+      { t: { en: 'Add the melon. Cook for 15 minutes.', id: 'Masukkan beligo. Masak 15 menit.', tl: 'Idagdag ang melon. Lutuin nang 15 minuto.' }, timer: 900 },
+      { t: { en: 'Add the salt. Serve hot.', id: 'Tambahkan garam. Sajikan hangat.', tl: 'Idagdag ang asin. Ihain nang mainit.' } }
+    ]
+  },
+  {
+    id: 'soymilk-cabbage-tofu',
+    name: { en: 'Soy milk cabbage and tofu', id: 'Sayur susu kedelai tahu', tl: 'Gulay at tokwa sa gatas ng soya' },
+    cuisine: 'chinese', main: 'tofu', time: 20, level: 'easy', base: 4,
+    tags: ['soup','quick'], equipment: ['pot'], hero: ['🥬','🥛'], color: '#EFEFE0',
+    ing: [
+      { k: 'soymilk', q: 500, u: 'ml' },
+      { k: 'cabbage', q: 300, u: 'g', f: 'pieces' },
+      { k: 'tofu', q: 300, u: 'g', f: 'cubes' },
+      { k: 'carrot', q: 1, u: 'pc', f: 'sliced' },
+      { k: 'water', q: 300, u: 'ml' },
+      { k: 'salt', q: 1, u: 'tsp' },
+      { k: 'pepper', q: 0.25, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Boil the water and carrot for 5 minutes.', id: 'Didihkan air dan wortel 5 menit.', tl: 'Pakuluan ang tubig at karot nang 5 minuto.' }, timer: 300 },
+      { t: { en: 'Add the cabbage. Cook for 5 minutes.', id: 'Masukkan kol. Masak 5 menit.', tl: 'Idagdag ang repolyo. Lutuin nang 5 minuto.' }, timer: 300 },
+      { t: { en: 'Add the tofu and soy milk. Heat gently. Do not boil hard.', id: 'Masukkan tahu dan susu kedelai. Panaskan pelan. Jangan mendidih kuat.', tl: 'Idagdag ang tokwa at gatas ng soya. Painitin nang marahan. Huwag pakuluan nang malakas.' } },
+      { t: { en: 'Add the salt and pepper. Serve hot.', id: 'Tambahkan garam dan merica. Sajikan hangat.', tl: 'Idagdag ang asin at paminta. Ihain nang mainit.' } }
+    ]
+  },
+  {
+    id: 'coconut-corn-soup',
+    name: { en: 'Coconut corn and snow fungus soup', id: 'Sup kelapa jagung jamur salju', tl: 'Sabaw ng buko, mais at snow fungus' },
+    cuisine: 'chinese', main: 'vegetables', time: 50, level: 'easy', base: 4,
+    tags: ['soup'], equipment: ['pot'], hero: ['🥥','🌽'], color: '#F5F1E0',
+    ing: [
+      { k: 'coconutwater', q: 500, u: 'ml' },
+      { k: 'corn', q: 2, u: 'pc', f: 'pieces' },
+      { k: 'snowfungus', q: 20, u: 'g', f: 'pieces' },
+      { k: 'leanpork', q: 250, u: 'g', f: 'bitesize' },
+      { k: 'reddate', q: 5, u: 'pc' },
+      { k: 'water', q: 1000, u: 'ml' },
+      { k: 'salt', q: 1, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Soak the snow fungus in water for 30 minutes. Tear it in small pieces.', id: 'Rendam jamur salju dalam air 30 menit. Sobek kecil-kecil.', tl: 'Ibabad ang snow fungus sa tubig nang 30 minuto. Pira-pirasuhin.' }, timer: 1800 },
+      { t: { en: 'Boil the pork for 3 minutes. Drain and rinse.', id: 'Rebus daging babi 3 menit. Tiriskan dan bilas.', tl: 'Pakuluan ang baboy nang 3 minuto. Salain at banlawan.' }, timer: 180 },
+      { t: { en: 'Put everything except the salt in a pot. Boil.', id: 'Masukkan semua kecuali garam ke panci. Didihkan.', tl: 'Ilagay ang lahat maliban sa asin sa kaldero. Pakuluan.' } },
+      { t: { en: 'Cover and cook on low heat for 40 minutes.', id: 'Tutup dan masak api kecil 40 menit.', tl: 'Takpan at lutuin sa mahinang apoy nang 40 minuto.' }, timer: 2400 },
+      { t: { en: 'Add the salt. Serve hot.', id: 'Tambahkan garam. Sajikan hangat.', tl: 'Idagdag ang asin. Ihain nang mainit.' } }
+    ]
+  },
+  {
+    id: 'lemon-tomato-sea-bass',
+    name: { en: 'Steamed sea bass with tomato and lemon', id: 'Ikan kukus tomat lemon', tl: 'Steamed na isda na may kamatis at lemon' },
+    cuisine: 'chinese', main: 'fish', time: 25, level: 'easy', base: 4,
+    tags: ['quick'], equipment: ['steamer','pot'], hero: ['🐟','🍋'], color: '#FBEFC9',
+    ing: [
+      { k: 'fish', q: 600, u: 'g', f: 'whole' },
+      { k: 'tomato', q: 2, u: 'pc', f: 'chopped' },
+      { k: 'lemonjuice', q: 1, u: 'pc' },
+      { k: 'garlic', q: 3, u: 'clove', f: 'sliced' },
+      { k: 'salt', q: 1, u: 'tsp' },
+      { k: 'pepper', q: 0.5, u: 'tsp' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Rub the fish with the salt and pepper.', id: 'Gosok ikan dengan garam dan merica.', tl: 'Kuskusin ang isda ng asin at paminta.' } },
+      { t: { en: 'Put the fish on a plate. Cover with the tomato, garlic and lemon slices.', id: 'Taruh ikan di piring. Tutup dengan tomat, bawang putih, dan irisan lemon.', tl: 'Ilagay ang isda sa plato. Takpan ng kamatis, bawang at hiwa ng lemon.' } },
+      { t: { en: 'Steam with the lid on for 12 minutes.', id: 'Kukus dengan tutup 12 menit.', tl: 'I-steam nang nakatakip nang 12 minuto.' }, timer: 720 },
+      { t: { en: 'Pour the oil over the fish.', id: 'Siram minyak ke ikan.', tl: 'Ibuhos ang mantika sa isda.' } },
+      { t: { en: 'Serve with rice.', id: 'Sajikan dengan nasi.', tl: 'Ihain kasama ng kanin.' } }
+    ]
+  },
+  {
+    id: 'apple-snow-fungus-soup',
+    name: { en: 'Apple and snow fungus soup', id: 'Sup apel jamur salju', tl: 'Sabaw ng mansanas at snow fungus' },
+    cuisine: 'chinese', main: 'vegetables', time: 60, level: 'easy', base: 4,
+    tags: ['soup'], equipment: ['pot'], hero: ['🍎','🤍'], color: '#FBE3E0',
+    ing: [
+      { k: 'apple', q: 2, u: 'pc', f: 'pieces' },
+      { k: 'snowfungus', q: 20, u: 'g', f: 'pieces' },
+      { k: 'leanpork', q: 250, u: 'g', f: 'bitesize' },
+      { k: 'reddate', q: 5, u: 'pc' },
+      { k: 'ginger', q: 10, u: 'g', f: 'sliced' },
+      { k: 'water', q: 1500, u: 'ml' },
+      { k: 'salt', q: 1, u: 'tsp' }
+    ],
+    steps: [
+      { t: { en: 'Soak the snow fungus for 30 minutes. Tear it in small pieces.', id: 'Rendam jamur salju 30 menit. Sobek kecil-kecil.', tl: 'Ibabad ang snow fungus nang 30 minuto. Pira-pirasuhin.' }, timer: 1800 },
+      { t: { en: 'Boil the pork for 3 minutes. Drain and rinse.', id: 'Rebus daging babi 3 menit. Tiriskan dan bilas.', tl: 'Pakuluan ang baboy nang 3 minuto. Salain at banlawan.' }, timer: 180 },
+      { t: { en: 'Put the water, pork, snow fungus, red dates and ginger in a pot. Boil.', id: 'Masukkan air, daging, jamur salju, angco, dan jahe ke panci. Didihkan.', tl: 'Ilagay ang tubig, baboy, snow fungus, jujube at luya sa kaldero. Pakuluan.' } },
+      { t: { en: 'Cover and cook on low heat for 40 minutes.', id: 'Tutup dan masak api kecil 40 menit.', tl: 'Takpan at lutuin sa mahinang apoy nang 40 minuto.' }, timer: 2400 },
+      { t: { en: 'Add the apple. Cook for 15 minutes.', id: 'Masukkan apel. Masak 15 menit.', tl: 'Idagdag ang mansanas. Lutuin nang 15 minuto.' }, timer: 900 },
+      { t: { en: 'Add the salt. Serve hot.', id: 'Tambahkan garam. Sajikan hangat.', tl: 'Idagdag ang asin. Ihain nang mainit.' } }
+    ]
+  },
+  {
+    id: 'soy-beef-udon',
+    name: { en: 'Soy honey beef udon', id: 'Udon sapi kecap madu', tl: 'Udon na baka sa toyo at pulot' },
+    cuisine: 'chinese', main: 'beef', time: 20, level: 'easy', base: 4,
+    tags: ['quick','onepot'], equipment: ['wok'], hero: ['🍜','🥩'], color: '#EEDCC3',
+    ing: [
+      { k: 'udon', q: 400, u: 'g' },
+      { k: 'beef', q: 250, u: 'g', f: 'thinslices' },
+      { k: 'onion', q: 1, u: 'pc', f: 'sliced' },
+      { k: 'cabbage', q: 200, u: 'g', f: 'strips' },
+      { k: 'soysauce', q: 2, u: 'tbsp' },
+      { k: 'honey', q: 1, u: 'tbsp', sub: { en: 'Sugar, 2 teaspoons', id: 'Gula, 2 sdt', tl: 'Asukal, 2 kutsarita' } },
+      { k: 'ginger', q: 5, u: 'g', f: 'minced' },
+      { k: 'water', q: 100, u: 'ml' },
+      { k: 'oil', q: 1, u: 'tbsp' }
+    ],
+    steps: [
+      { t: { en: 'Mix the soy sauce, honey, ginger and water.', id: 'Campur kecap asin, madu, jahe, dan air.', tl: 'Paghaluin ang toyo, pulot, luya at tubig.' } },
+      { t: { en: 'Heat the oil. Fry the onion for 2 minutes.', id: 'Panaskan minyak. Tumis bawang bombay 2 menit.', tl: 'Painitin ang mantika. Igisa ang sibuyas nang 2 minuto.' }, timer: 120 },
+      { t: { en: 'Add the beef. Fry for 2 minutes.', id: 'Masukkan daging. Tumis 2 menit.', tl: 'Idagdag ang baka. Igisa nang 2 minuto.' }, timer: 120 },
+      { t: { en: 'Add the cabbage and the sauce. Cook for 3 minutes.', id: 'Masukkan kol dan saus. Masak 3 menit.', tl: 'Idagdag ang repolyo at sarsa. Lutuin nang 3 minuto.' }, timer: 180 },
+      { t: { en: 'Add the udon. Mix for 2 minutes. Serve hot.', id: 'Masukkan udon. Aduk 2 menit. Sajikan hangat.', tl: 'Idagdag ang udon. Haluin nang 2 minuto. Ihain nang mainit.' }, timer: 120 }
     ]
   }
 ];

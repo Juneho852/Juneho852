@@ -246,7 +246,7 @@
         <div class="ing-photo" aria-hidden="true">${it.e}</div>
         <div class="ing-text">
           <div class="ing-name">${esc(L(it.n))} ${i.opt ? `<span class="badge">${t('optional')}</span>` : ''}</div>
-          ${i.f ? `<div class="ing-form">✂️ ${esc(L(FORMS[i.f]))}</div>` : ''}
+          ${i.f ? `<div class="ing-form">🔪 ${esc(L(FORMS[i.f]))}</div>` : ''}
           ${S.lang !== 'en' ? `<div class="ing-alt">${t('english')}: ${esc(it.n.en)}</div>` : ''}
           ${marketName ? `<div class="ing-alt">🏪 ${t('market')}: ${esc(marketName)}</div>` : ''}
           ${i.sub ? `<div class="ing-sub">🔁 ${t('orUse')}: ${esc(L(i.sub))}</div>` : ''}

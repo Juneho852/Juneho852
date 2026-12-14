@@ -1,5 +1,5 @@
 {
-  "name": "Dinner Helper",
+  "name": "dinnerhelp",
   "short_name": "Dinner",
   "description": "What can I cook tonight? Simple family dinners in Bahasa Indonesia, Filipino and English.",
   "start_url": "./index.html#/home",

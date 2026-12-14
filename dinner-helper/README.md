@@ -1,7 +1,7 @@
-# Dinner Helper — prototype
+# dinnerhelp — prototype
 
 A mobile-first PWA that answers one question for domestic helpers: **"What can I cook tonight?"**
-It is built from the Dinner Helper PRD and covers the launch scope in PRD §13.
+It is built from the dinnerhelp PRD and covers the launch scope in PRD §13.
 
 Plain HTML, CSS and JavaScript. No build step and no dependencies.
 

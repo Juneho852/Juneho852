@@ -1,4 +1,4 @@
-/* Dinner Helper — app logic (vanilla JS, no build step). */
+/* dinnerhelp — app logic (vanilla JS, no build step). */
 (function () {
   'use strict';
 
@@ -128,7 +128,7 @@
     document.getElementById('topbar').hidden = true;
     app.innerHTML = `<section class="lang-screen">
       <div class="logo" aria-hidden="true">🍲</div>
-      <h1>Dinner Helper</h1>
+      <h1>dinnerhelp</h1>
       <p class="lead">Pilih bahasa · Piliin ang wika · Choose language</p>
       ${LANGS.map(l => `<button class="btn big lang-btn ${S.lang === l.code ? 'on' : ''}" data-action="setLang" data-value="${l.code}">
         <span aria-hidden="true">${l.flag}</span> ${l.label}</button>`).join('')}
@@ -685,7 +685,7 @@
     top.hidden = false;
     nav.hidden = false;
     const cur = LANGS.find(l => l.code === S.lang);
-    top.innerHTML = `<a href="#/home" class="brand">🍲 Dinner Helper</a>
+    top.innerHTML = `<a href="#/home" class="brand">🍲 dinnerhelp</a>
       <a class="btn small secondary" href="#/lang" aria-label="${t('language')}">🌐 ${cur.flag} ${cur.code.toUpperCase()}</a>`;
     const items = [['home', '🏠'], ['recipes', '📖'], ['list', '🛒'], ['saved', '❤️'], ['family', '👪']];
     nav.innerHTML = items.map(([k, ic]) => {

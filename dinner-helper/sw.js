@@ -1,5 +1,5 @@
 /* Dinner Helper service worker: caches the app so recipes and the shopping list work offline. */
-const CACHE = 'dinner-helper-v1';
+const CACHE = 'dinnerhelp-v2';
 const FILES = ['./', 'index.html', 'styles.css', 'js/i18n.js', 'js/data.js', 'js/app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {

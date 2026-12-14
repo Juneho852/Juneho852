@@ -626,7 +626,7 @@ const RECIPES = [
   },
   {
     id: 'sesame-honey-wings',
-    name: { en: 'Honey sesame chicken wings', id: 'Sayap ayam madu wijen', tl: 'Pakpak ng manok na pulot at linga' },
+    name: { en: 'White Sesame Chicken Wings 脆皮芝麻蜜糖雞翼', id: 'Sayap ayam madu wijen 脆皮芝麻蜜糖雞翼', tl: 'Pakpak ng manok na pulot at linga 脆皮芝麻蜜糖雞翼' },
     cuisine: 'chinese', main: 'chicken', time: 40, level: 'easy', base: 4,
     tags: ['lunchbox'], equipment: ['wok'], hero: ['🍗','🍯'], color: '#F2DDB8',
     ing: [
@@ -648,7 +648,7 @@ const RECIPES = [
   },
   {
     id: 'chestnut-chicken-pot',
-    name: { en: 'Chestnut chicken pot', id: 'Ayam kastanye', tl: 'Kaldero ng manok at kastanyas' },
+    name: { en: 'Chestnut Chicken Pot 超簡易栗子雞煲', id: 'Ayam kastanye 超簡易栗子雞煲', tl: 'Kaldero ng manok at kastanyas 超簡易栗子雞煲' },
     cuisine: 'chinese', main: 'chicken', time: 45, level: 'easy', base: 4,
     tags: ['onepot'], equipment: ['pot'], hero: ['🍗','🌰'], color: '#E8D3B5',
     ing: [
@@ -671,7 +671,7 @@ const RECIPES = [
   },
   {
     id: 'lemon-honey-chicken',
-    name: { en: 'Lemon honey chicken', id: 'Ayam madu lemon', tl: 'Manok na lemon at pulot' },
+    name: { en: 'Fried Chicken with Lemon 蜜糖西檸煎軟雞', id: 'Ayam madu lemon 蜜糖西檸煎軟雞', tl: 'Manok na lemon at pulot 蜜糖西檸煎軟雞' },
     cuisine: 'chinese', main: 'chicken', time: 30, level: 'easy', base: 4,
     tags: ['quick','lunchbox'], equipment: ['wok'], hero: ['🍗','🍋'], color: '#FBF0B8',
     ing: [
@@ -693,7 +693,7 @@ const RECIPES = [
   },
   {
     id: 'pumpkin-ribs-pot',
-    name: { en: 'Pumpkin and pork rib pot', id: 'Iga babi labu kuning', tl: 'Kaldero ng tadyang at kalabasa' },
+    name: { en: 'Pumpkin and Pork Rib Pot 無水南瓜排骨煲', id: 'Iga babi labu kuning 無水南瓜排骨煲', tl: 'Kaldero ng tadyang at kalabasa 無水南瓜排骨煲' },
     cuisine: 'chinese', main: 'pork', time: 60, level: 'easy', base: 4,
     tags: ['onepot'], equipment: ['pot'], hero: ['🎃','🥩'], color: '#F9DFB0',
     ing: [
@@ -715,7 +715,7 @@ const RECIPES = [
   },
   {
     id: 'oyster-sauce-wings',
-    name: { en: 'Oyster sauce chicken wings', id: 'Sayap ayam saus tiram', tl: 'Pakpak ng manok sa oyster sauce' },
+    name: { en: 'Oyster Sauce Chicken Wings 焦糖蠔油單骨雞翼', id: 'Sayap ayam saus tiram 焦糖蠔油單骨雞翼', tl: 'Pakpak ng manok sa oyster sauce 焦糖蠔油單骨雞翼' },
     cuisine: 'chinese', main: 'chicken', time: 35, level: 'easy', base: 4,
     tags: ['lunchbox'], equipment: ['wok'], hero: ['🍗','🦪'], color: '#EBD2B5',
     ing: [
@@ -737,7 +737,7 @@ const RECIPES = [
   },
   {
     id: 'ginger-wings-pot',
-    name: { en: 'Ginger and spring onion chicken wing pot', id: 'Sayap ayam jahe daun bawang', tl: 'Kaldero ng pakpak na luya at dahon ng sibuyas' },
+    name: { en: 'Sizzling Chicken Wings Pot 薑蔥啫啫雞翼煲', id: 'Sayap ayam jahe daun bawang 薑蔥啫啫雞翼煲', tl: 'Kaldero ng pakpak na luya at dahon ng sibuyas 薑蔥啫啫雞翼煲' },
     cuisine: 'chinese', main: 'chicken', time: 35, level: 'easy', base: 4,
     tags: ['onepot'], equipment: ['pot'], hero: ['🍗','🫚'], color: '#E9E0C6',
     ing: [
@@ -784,7 +784,7 @@ const RECIPES = [
   },
   {
     id: 'tomato-beef-egg-rice',
-    name: { en: 'Tomato beef rice with soft egg', id: 'Nasi sapi tomat telur', tl: 'Kanin na baka, kamatis at itlog' },
+    name: { en: 'Tomato Beef Rice with Eggs 蕃茄滑蛋牛肉飯', id: 'Nasi sapi tomat telur 蕃茄滑蛋牛肉飯', tl: 'Kanin na baka, kamatis at itlog 蕃茄滑蛋牛肉飯' },
     cuisine: 'chinese', main: 'beef', time: 25, level: 'easy', base: 4,
     tags: ['quick'], equipment: ['wok'], hero: ['🥩','🍅'], color: '#F8D8C4',
     ing: [
@@ -808,7 +808,7 @@ const RECIPES = [
   },
   {
     id: 'tomato-beef-tofu-pot',
-    name: { en: 'Tomato beef and tofu pot', id: 'Panci sapi tomat tahu', tl: 'Kaldero ng baka, kamatis at tokwa' },
+    name: { en: 'Tomato Beef Tofu Pot 番茄牛肉豆腐煲', id: 'Panci sapi tomat tahu 番茄牛肉豆腐煲', tl: 'Kaldero ng baka, kamatis at tokwa 番茄牛肉豆腐煲' },
     cuisine: 'chinese', main: 'beef', time: 30, level: 'easy', base: 4,
     tags: ['onepot'], equipment: ['pot'], hero: ['🥩','⬜'], color: '#F6D9CB',
     ing: [
@@ -856,7 +856,7 @@ const RECIPES = [
   },
   {
     id: 'honey-pepper-beef',
-    name: { en: 'Honey pepper beef cubes with potato', id: 'Daging sapi madu lada kentang', tl: 'Baka at patatas na pulot at paminta' },
+    name: { en: 'Black Pepper Honey Beef Cubes with Potato 蜜椒薯仔牛柳粒', id: 'Daging sapi madu lada kentang 蜜椒薯仔牛柳粒', tl: 'Baka at patatas na pulot at paminta 蜜椒薯仔牛柳粒' },
     cuisine: 'chinese', main: 'beef', time: 35, level: 'easy', base: 4,
     tags: ['quick'], equipment: ['wok'], hero: ['🥩','🥔'], color: '#EBD8BF',
     ing: [
@@ -879,7 +879,7 @@ const RECIPES = [
   },
   {
     id: 'pork-patty-egg',
-    name: { en: 'Steamed pork patty with egg', id: 'Pepes babi cincang telur', tl: 'Steamed na giniling na baboy at itlog' },
+    name: { en: 'Steamed Pork Patty with Egg 爆汁肉餅蒸雞蛋', id: 'Pepes babi cincang telur 爆汁肉餅蒸雞蛋', tl: 'Steamed na giniling na baboy at itlog 爆汁肉餅蒸雞蛋' },
     cuisine: 'chinese', main: 'pork', time: 25, level: 'easy', base: 4,
     tags: ['quick','lunchbox'], equipment: ['steamer','pot'], hero: ['🥩','🥚'], color: '#F2DCC4',
     ing: [
@@ -946,7 +946,7 @@ const RECIPES = [
   },
   {
     id: 'coconut-corn-soup',
-    name: { en: 'Coconut corn and snow fungus soup', id: 'Sup kelapa jagung jamur salju', tl: 'Sabaw ng buko, mais at snow fungus' },
+    name: { en: 'Coconut Soup with Corn and Snow Fungus 清潤椰子粟米雪耳瘦肉湯', id: 'Sup kelapa jagung jamur salju 清潤椰子粟米雪耳瘦肉湯', tl: 'Sabaw ng buko, mais at snow fungus 清潤椰子粟米雪耳瘦肉湯' },
     cuisine: 'chinese', main: 'vegetables', time: 50, level: 'easy', base: 4,
     tags: ['soup'], equipment: ['pot'], hero: ['🥥','🌽'], color: '#F5F1E0',
     ing: [

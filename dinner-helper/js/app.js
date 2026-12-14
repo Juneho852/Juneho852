@@ -313,6 +313,7 @@
         </section>
 
         <button class="btn big wide primary" data-action="cook">👩‍🍳 ${t('startCooking')}</button>
+        <a class="btn wide secondary" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(L(r.name) + ' ' + L(UI.videoWord))}">▶️ ${t('watchVideo')}</a>
         <button class="btn wide secondary" data-action="cooked">✅ ${t('cookedThis')}</button>
       </article>`;
   }

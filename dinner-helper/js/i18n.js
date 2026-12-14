@@ -96,6 +96,8 @@ const UI = {
   noHide: { en: 'No, hide it', id: 'Tidak, sembunyikan', tl: 'Hindi, itago' },
   thanks: { en: 'Thank you!', id: 'Terima kasih!', tl: 'Salamat!' },
   hiddenToast: { en: 'Recipe hidden', id: 'Resep disembunyikan', tl: 'Nakatago na ang recipe' },
+  watchVideo: { en: 'Watch videos on YouTube', id: 'Lihat video di YouTube', tl: 'Manood ng video sa YouTube' },
+  videoWord: { en: 'recipe', id: 'resep', tl: 'recipe' },
   readAloud: { en: 'Read aloud', id: 'Bacakan', tl: 'Basahin nang malakas' },
   stopReading: { en: 'Stop reading', id: 'Berhenti', tl: 'Itigil' },
   noVoice: { en: 'This phone has no voice for this language. Using the default voice.', id: 'Ponsel ini tidak punya suara untuk bahasa ini. Memakai suara bawaan.', tl: 'Walang boses ang telepono para sa wikang ito. Gagamitin ang default.' },

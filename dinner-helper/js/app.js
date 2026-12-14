@@ -100,7 +100,7 @@
     `<button class="chip ${on ? 'on' : ''}" data-action="${action}" data-value="${esc(value)}" aria-pressed="${on}" ${extra}>${label}</button>`;
   const heroArt = (r, big) =>
     `<div class="hero ${big ? 'big' : ''}" style="background:${r.color}" role="img" aria-label="${esc(L(r.name))}">
-      <span>${r.hero[0]}</span><span>${r.hero[1]}</span></div>`;
+      <span>${r.hero[0]}</span><span>${r.hero[1]}</span><img class="photo" src="photos/${r.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`;
   const flagBadge = (f, strong) => `<span class="flag ${strong ? 'danger' : ''}">${FLAG_ICONS[f]} ${t('flag_' + f)}</span>`;
 
   function card(r, opts = {}) {

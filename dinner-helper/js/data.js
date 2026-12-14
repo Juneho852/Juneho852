@@ -89,6 +89,11 @@ const ING = {
   soymilk:    { e: '🥛', n: { en: 'Unsweetened soy milk', id: 'Susu kedelai tawar', tl: 'Gatas ng soya (walang asukal)' }, s: 'dairy' },
   coconutwater:{ e: '🥥', n: { en: 'Coconut water', id: 'Air kelapa', tl: 'Buko juice' }, s: 'dry' },
   lemonjuice: { e: '🍋', n: { en: 'Lemon', id: 'Lemon', tl: 'Lemon' }, s: 'veg', pcg: 80 },
+  fishfillet: { e: '🐟', n: { en: 'Sea bass fillet', id: 'Fillet ikan kakap', tl: 'Fillet ng lapu-lapu' }, m: { en: 'Chilean sea bass or any firm white fish' }, s: 'seafood', flags: ['seafood'] },
+  capers:     { e: '🫒', n: { en: 'Capers', id: 'Caper', tl: 'Capers' }, s: 'dry' },
+  oregano:    { e: '🌿', n: { en: 'Fresh oregano', id: 'Oregano segar', tl: 'Sariwang oregano' }, s: 'veg' },
+  balsamic:   { e: '🍶', n: { en: 'Balsamic vinegar', id: 'Cuka balsamik', tl: 'Balsamic vinegar' }, s: 'dry' },
+  flour:      { e: '🌾', n: { en: 'Plain flour', id: 'Tepung terigu', tl: 'Harina' }, s: 'dry', flags: ['gluten'] },
   water:      { e: '💧', n: { en: 'Water', id: 'Air', tl: 'Tubig' }, s: 'dry', noList: true }
 };
 
@@ -351,28 +356,6 @@ const RECIPES = [
     ]
   },
   {
-    id: 'bening-bayam',
-    name: { en: 'Clear spinach and corn soup', id: 'Sayur bening bayam', tl: 'Sabaw na spinach at mais' },
-    cuisine: 'indonesian', main: 'vegetables', time: 20, level: 'easy', base: 4,
-    tags: ['soup','quick'], equipment: ['pot'], hero: ['🥬','🌽'], color: '#DDF0CF',
-    ing: [
-      { k: 'spinach', q: 250, u: 'g', f: 'pieces' },
-      { k: 'corn', q: 1, u: 'pc', f: 'pieces' },
-      { k: 'shallot', q: 4, u: 'pc', f: 'sliced' },
-      { k: 'garlic', q: 2, u: 'clove', f: 'crushed' },
-      { k: 'water', q: 1000, u: 'ml' },
-      { k: 'salt', q: 1, u: 'tsp' },
-      { k: 'sugar', q: 0.5, u: 'tsp' }
-    ],
-    steps: [
-      { t: { en: 'Boil the water with the shallot and garlic.', id: 'Didihkan air dengan bawang merah dan bawang putih.', tl: 'Pakuluan ang tubig kasama ang sibuyas at bawang.' } },
-      { t: { en: 'Add the corn. Cook for 10 minutes.', id: 'Masukkan jagung. Masak 10 menit.', tl: 'Idagdag ang mais. Lutuin nang 10 minuto.' }, timer: 600 },
-      { t: { en: 'Add the salt and sugar.', id: 'Tambahkan garam dan gula.', tl: 'Idagdag ang asin at asukal.' } },
-      { t: { en: 'Add the spinach. Cook for 2 minutes.', id: 'Masukkan bayam. Masak 2 menit.', tl: 'Idagdag ang spinach. Lutuin nang 2 minuto.' }, timer: 120 },
-      { t: { en: 'Serve hot with rice.', id: 'Sajikan hangat dengan nasi.', tl: 'Ihain nang mainit kasama ng kanin.' } }
-    ]
-  },
-  {
     id: 'steamed-chicken-mushroom',
     name: { en: 'Steamed chicken with mushrooms', id: 'Ayam kukus jamur', tl: 'Steamed na manok at kabute' },
     cuisine: 'chinese', main: 'chicken', time: 30, level: 'easy', base: 4,
@@ -618,28 +601,6 @@ const RECIPES = [
       { t: { en: 'Fry the onion for 2 minutes.', id: 'Tumis bawang bombay 2 menit.', tl: 'Igisa ang sibuyas nang 2 minuto.' }, timer: 120 },
       { t: { en: 'Add the tomato, sugar and the rest of the soy sauce. Cook for 4 minutes.', id: 'Masukkan tomat, gula, dan sisa kecap asin. Masak 4 menit.', tl: 'Idagdag ang kamatis, asukal at natitirang toyo. Lutuin nang 4 minuto.' }, timer: 240 },
       { t: { en: 'Put the beef back in. Stir for 1 minute. Serve with rice.', id: 'Masukkan lagi daging. Aduk 1 menit. Sajikan dengan nasi.', tl: 'Ibalik ang baka. Haluin nang 1 minuto. Ihain kasama ng kanin.' }, timer: 60 }
-    ]
-  },
-  {
-    id: 'chicken-patty-mushroom',
-    name: { en: 'Steamed chicken patty with mushroom', id: 'Pepes ayam cincang jamur', tl: 'Steamed na giniling na manok at kabute' },
-    cuisine: 'chinese', main: 'chicken', time: 25, level: 'easy', base: 4,
-    tags: ['quick'], equipment: ['steamer','pot'], hero: ['🍗','🍄'], color: '#EDE0CE',
-    ing: [
-      { k: 'mincedchicken', q: 300, u: 'g' },
-      { k: 'mushroom', q: 100, u: 'g', f: 'chopped' },
-      { k: 'ginger', q: 10, u: 'g', f: 'minced' },
-      { k: 'soysauce', q: 1.5, u: 'tbsp' },
-      { k: 'cornstarch', q: 1, u: 'tbsp' },
-      { k: 'water', q: 3, u: 'tbsp' },
-      { k: 'springonion', q: 15, u: 'g', f: 'chopped' }
-    ],
-    steps: [
-      { t: { en: 'Mix the chicken, mushroom, ginger, soy sauce and cornstarch.', id: 'Campur ayam, jamur, jahe, kecap asin, dan maizena.', tl: 'Paghaluin ang manok, kabute, luya, toyo at gawgaw.' } },
-      { t: { en: 'Add the water. Stir in one direction until sticky.', id: 'Tambahkan air. Aduk satu arah sampai lengket.', tl: 'Idagdag ang tubig. Haluin sa isang direksyon hanggang dumikit.' } },
-      { t: { en: 'Spread flat on a plate, 2 cm thick.', id: 'Ratakan di piring, tebal 2 cm.', tl: 'Ilatag sa plato, 2 cm ang kapal.' } },
-      { t: { en: 'Steam with the lid on for 15 minutes.', id: 'Kukus dengan tutup 15 menit.', tl: 'I-steam nang nakatakip nang 15 minuto.' }, timer: 900 },
-      { t: { en: 'Sprinkle the spring onion. Serve with rice.', id: 'Taburi daun bawang. Sajikan dengan nasi.', tl: 'Budburan ng dahon ng sibuyas. Ihain kasama ng kanin.' } }
     ]
   },
   {
@@ -939,28 +900,6 @@ const RECIPES = [
     ]
   },
   {
-    id: 'spinach-minced-pork',
-    name: { en: 'Spinach with minced pork sauce', id: 'Bayam saus daging cincang', tl: 'Spinach na may giniling na baboy' },
-    cuisine: 'chinese', main: 'pork', time: 20, level: 'easy', base: 4,
-    tags: ['quick'], equipment: ['wok'], hero: ['🥬','🥩'], color: '#DCEBCB',
-    ing: [
-      { k: 'spinach', q: 400, u: 'g', f: 'pieces' },
-      { k: 'mincedpork', q: 150, u: 'g' },
-      { k: 'garlic', q: 3, u: 'clove', f: 'minced' },
-      { k: 'soysauce', q: 1.5, u: 'tbsp' },
-      { k: 'cornstarch', q: 1, u: 'tsp' },
-      { k: 'water', q: 150, u: 'ml' },
-      { k: 'oil', q: 1, u: 'tbsp' }
-    ],
-    steps: [
-      { t: { en: 'Boil the spinach for 1 minute. Drain. Put on a plate.', id: 'Rebus bayam 1 menit. Tiriskan. Taruh di piring.', tl: 'Pakuluan ang spinach nang 1 minuto. Salain. Ilagay sa plato.' }, timer: 60 },
-      { t: { en: 'Heat the oil. Fry the garlic for 30 seconds.', id: 'Panaskan minyak. Tumis bawang putih 30 detik.', tl: 'Painitin ang mantika. Igisa ang bawang nang 30 segundo.' }, timer: 30 },
-      { t: { en: 'Add the pork. Fry for 4 minutes.', id: 'Masukkan daging babi. Tumis 4 menit.', tl: 'Idagdag ang giniling. Igisa nang 4 minuto.' }, timer: 240 },
-      { t: { en: 'Mix the cornstarch, soy sauce and water. Pour in.', id: 'Campur maizena, kecap asin, dan air. Tuang ke dalam.', tl: 'Paghaluin ang gawgaw, toyo at tubig. Ibuhos.' } },
-      { t: { en: 'Stir until thick. Pour over the spinach.', id: 'Aduk sampai kental. Siram ke bayam.', tl: 'Haluin hanggang lumapot. Ibuhos sa spinach.' } }
-    ]
-  },
-  {
     id: 'fried-vermicelli',
     name: { en: 'Home-style fried rice vermicelli', id: 'Bihun goreng rumahan', tl: 'Ginisang bihon' },
     cuisine: 'chinese', main: 'egg', time: 25, level: 'easy', base: 4,
@@ -1006,27 +945,6 @@ const RECIPES = [
     ]
   },
   {
-    id: 'soymilk-cabbage-tofu',
-    name: { en: 'Soy milk cabbage and tofu', id: 'Sayur susu kedelai tahu', tl: 'Gulay at tokwa sa gatas ng soya' },
-    cuisine: 'chinese', main: 'tofu', time: 20, level: 'easy', base: 4,
-    tags: ['soup','quick'], equipment: ['pot'], hero: ['🥬','🥛'], color: '#EFEFE0',
-    ing: [
-      { k: 'soymilk', q: 500, u: 'ml' },
-      { k: 'cabbage', q: 300, u: 'g', f: 'pieces' },
-      { k: 'tofu', q: 300, u: 'g', f: 'cubes' },
-      { k: 'carrot', q: 1, u: 'pc', f: 'sliced' },
-      { k: 'water', q: 300, u: 'ml' },
-      { k: 'salt', q: 1, u: 'tsp' },
-      { k: 'pepper', q: 0.25, u: 'tsp' }
-    ],
-    steps: [
-      { t: { en: 'Boil the water and carrot for 5 minutes.', id: 'Didihkan air dan wortel 5 menit.', tl: 'Pakuluan ang tubig at karot nang 5 minuto.' }, timer: 300 },
-      { t: { en: 'Add the cabbage. Cook for 5 minutes.', id: 'Masukkan kol. Masak 5 menit.', tl: 'Idagdag ang repolyo. Lutuin nang 5 minuto.' }, timer: 300 },
-      { t: { en: 'Add the tofu and soy milk. Heat gently. Do not boil hard.', id: 'Masukkan tahu dan susu kedelai. Panaskan pelan. Jangan mendidih kuat.', tl: 'Idagdag ang tokwa at gatas ng soya. Painitin nang marahan. Huwag pakuluan nang malakas.' } },
-      { t: { en: 'Add the salt and pepper. Serve hot.', id: 'Tambahkan garam dan merica. Sajikan hangat.', tl: 'Idagdag ang asin at paminta. Ihain nang mainit.' } }
-    ]
-  },
-  {
     id: 'coconut-corn-soup',
     name: { en: 'Coconut corn and snow fungus soup', id: 'Sup kelapa jagung jamur salju', tl: 'Sabaw ng buko, mais at snow fungus' },
     cuisine: 'chinese', main: 'vegetables', time: 50, level: 'easy', base: 4,
@@ -1046,28 +964,6 @@ const RECIPES = [
       { t: { en: 'Put everything except the salt in a pot. Boil.', id: 'Masukkan semua kecuali garam ke panci. Didihkan.', tl: 'Ilagay ang lahat maliban sa asin sa kaldero. Pakuluan.' } },
       { t: { en: 'Cover and cook on low heat for 40 minutes.', id: 'Tutup dan masak api kecil 40 menit.', tl: 'Takpan at lutuin sa mahinang apoy nang 40 minuto.' }, timer: 2400 },
       { t: { en: 'Add the salt. Serve hot.', id: 'Tambahkan garam. Sajikan hangat.', tl: 'Idagdag ang asin. Ihain nang mainit.' } }
-    ]
-  },
-  {
-    id: 'lemon-tomato-sea-bass',
-    name: { en: 'Steamed sea bass with tomato and lemon', id: 'Ikan kukus tomat lemon', tl: 'Steamed na isda na may kamatis at lemon' },
-    cuisine: 'chinese', main: 'fish', time: 25, level: 'easy', base: 4,
-    tags: ['quick'], equipment: ['steamer','pot'], hero: ['🐟','🍋'], color: '#FBEFC9',
-    ing: [
-      { k: 'fish', q: 600, u: 'g', f: 'whole' },
-      { k: 'tomato', q: 2, u: 'pc', f: 'chopped' },
-      { k: 'lemonjuice', q: 1, u: 'pc' },
-      { k: 'garlic', q: 3, u: 'clove', f: 'sliced' },
-      { k: 'salt', q: 1, u: 'tsp' },
-      { k: 'pepper', q: 0.5, u: 'tsp' },
-      { k: 'oil', q: 1, u: 'tbsp' }
-    ],
-    steps: [
-      { t: { en: 'Rub the fish with the salt and pepper.', id: 'Gosok ikan dengan garam dan merica.', tl: 'Kuskusin ang isda ng asin at paminta.' } },
-      { t: { en: 'Put the fish on a plate. Cover with the tomato, garlic and lemon slices.', id: 'Taruh ikan di piring. Tutup dengan tomat, bawang putih, dan irisan lemon.', tl: 'Ilagay ang isda sa plato. Takpan ng kamatis, bawang at hiwa ng lemon.' } },
-      { t: { en: 'Steam with the lid on for 12 minutes.', id: 'Kukus dengan tutup 12 menit.', tl: 'I-steam nang nakatakip nang 12 minuto.' }, timer: 720 },
-      { t: { en: 'Pour the oil over the fish.', id: 'Siram minyak ke ikan.', tl: 'Ibuhos ang mantika sa isda.' } },
-      { t: { en: 'Serve with rice.', id: 'Sajikan dengan nasi.', tl: 'Ihain kasama ng kanin.' } }
     ]
   },
   {
@@ -1137,22 +1033,31 @@ const RECIPES = [
     ]
   },
   {
-    id: 'pot-rice',
-    name: { en: 'How to make steamed rice in a pot', id: 'Cara membuat nasi putih dengan panci', tl: 'Paano magsaing sa kaldero' },
-    cuisine: 'mixed', main: 'rice', time: 40, level: 'easy', base: 4,
-    tags: ['basic'], equipment: ['pot'], hero: ['🍚','💧'], color: '#F7F3EA',
+    id: 'pan-roasted-sea-bass',
+    name: { en: 'Pan-roasted sea bass with tomato and capers', id: 'Ikan kakap panggang wajan tomat caper', tl: 'Lapu-lapu sa kawali na may kamatis at capers' },
+    cuisine: 'mixed', main: 'fish', time: 30, level: 'medium', base: 4,
+    tags: ['quick'], equipment: ['wok'], hero: ['🐟','🍅'], color: '#F9DDD0',
     ing: [
-      { k: 'rawrice', q: 300, u: 'g' },
-      { k: 'water', q: 400, u: 'ml' }
+      { k: 'fishfillet', q: 700, u: 'g' },
+      { k: 'tomato', q: 300, u: 'g', f: 'pieces', sub: { en: 'Cherry or grape tomatoes, cut in half', id: 'Tomat ceri, dibelah dua', tl: 'Cherry tomato, hiniwa sa gitna' } },
+      { k: 'capers', q: 2, u: 'tbsp', f: 'chopped' },
+      { k: 'oregano', q: 1.5, u: 'tbsp', f: 'chopped', sub: { en: 'Dried oregano, 1 teaspoon', id: 'Oregano kering, 1 sdt', tl: 'Tuyong oregano, 1 kutsarita' } },
+      { k: 'balsamic', q: 1.5, u: 'tsp' },
+      { k: 'flour', q: 40, u: 'g' },
+      { k: 'garlic', q: 2, u: 'clove', f: 'sliced' },
+      { k: 'salt', q: 1, u: 'tsp' },
+      { k: 'pepper', q: 0.5, u: 'tsp' },
+      { k: 'oil', q: 1, u: 'tbsp' }
     ],
     steps: [
-      { t: { en: 'Put the rice in a bowl. Add water and rub gently. Pour the cloudy water away.', id: 'Taruh beras di mangkuk. Tambah air dan gosok pelan. Buang air keruhnya.', tl: 'Ilagay ang bigas sa mangkok. Magdagdag ng tubig at kuskusin nang marahan. Itapon ang malabong tubig.' } },
-      { t: { en: 'Wash 2 more times until the water is almost clear.', id: 'Cuci 2 kali lagi sampai air hampir bening.', tl: 'Hugasan ng 2 beses pa hanggang halos malinaw ang tubig.' } },
-      { t: { en: 'Put the rice in a pot. Add 400 ml of water.', id: 'Masukkan beras ke panci. Tambah 400 ml air.', tl: 'Ilagay ang bigas sa kaldero. Magdagdag ng 400 ml na tubig.' } },
-      { t: { en: 'Boil on high heat with the lid off.', id: 'Didihkan api besar tanpa tutup.', tl: 'Pakuluan sa malakas na apoy nang walang takip.' } },
-      { t: { en: 'When the water is gone from the top, turn to the lowest heat. Cover.', id: 'Saat air di atas habis, kecilkan api sekecil mungkin. Tutup.', tl: 'Pag wala nang tubig sa ibabaw, hinaan ang apoy. Takpan.' } },
-      { t: { en: 'Cook for 15 minutes. Do not open the lid.', id: 'Masak 15 menit. Jangan buka tutup.', tl: 'Lutuin nang 15 minuto. Huwag buksan ang takip.' }, timer: 900 },
-      { t: { en: 'Turn off the heat. Wait 10 minutes. Fluff the rice.', id: 'Matikan api. Tunggu 10 menit. Gemburkan nasi.', tl: 'Patayin ang apoy. Maghintay ng 10 minuto. Haluin ang kanin.' }, timer: 600 }
+      { t: { en: 'Mix the tomato, capers, oregano, vinegar, half of the salt and the pepper in a bowl.', id: 'Campur tomat, caper, oregano, cuka, setengah garam, dan merica di mangkuk.', tl: 'Paghaluin ang kamatis, capers, oregano, suka, kalahati ng asin at paminta sa mangkok.' } },
+      { t: { en: 'Mix the flour with the rest of the salt. Coat the fish. Shake off extra flour.', id: 'Campur tepung dengan sisa garam. Balurkan ke ikan. Kibaskan sisa tepung.', tl: 'Paghaluin ang harina at natitirang asin. Balutan ang isda. Kalugin ang sobrang harina.' } },
+      { t: { en: 'Heat the oil in a non-stick pan on medium-high heat.', id: 'Panaskan minyak di wajan anti lengket api sedang-besar.', tl: 'Painitin ang mantika sa non-stick na kawali sa katamtaman-malakas na apoy.' } },
+      { t: { en: 'Put in the fish. Cook for 3 minutes. Do not move it.', id: 'Masukkan ikan. Masak 3 menit. Jangan digeser.', tl: 'Ilagay ang isda. Lutuin nang 3 minuto. Huwag galawin.' }, timer: 180 },
+      { t: { en: 'Turn the fish. Add the garlic. Cook for 30 seconds.', id: 'Balik ikan. Masukkan bawang putih. Masak 30 detik.', tl: 'Baligtarin ang isda. Idagdag ang bawang. Lutuin nang 30 segundo.' }, timer: 30 },
+      { t: { en: 'Add the tomato mix next to the fish. Cover. Cook on low heat for 5 minutes.', id: 'Taruh campuran tomat di samping ikan. Tutup. Masak api kecil 5 menit.', tl: 'Ilagay ang halo ng kamatis sa tabi ng isda. Takpan. Lutuin sa mahinang apoy nang 5 minuto.' }, timer: 300 },
+      { t: { en: 'The fish is ready when it is white and firm in the middle.', id: 'Ikan matang jika putih dan padat di tengah.', tl: 'Luto na ang isda kapag puti at matigas sa gitna.' } },
+      { t: { en: 'Rest for 3 minutes. Spoon the tomato over the fish.', id: 'Diamkan 3 menit. Sendokkan tomat di atas ikan.', tl: 'Hayaan nang 3 minuto. Isandok ang kamatis sa ibabaw ng isda.' }, timer: 180 }
     ]
   }
 ];
